@@ -1,0 +1,45 @@
+---
+interface Props { slug: string }
+const coaching = Astro.props.slug === 'coaching';
+---
+<div class="drawing" aria-hidden="true">
+  <svg viewBox="0 0 560 300" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+    {coaching ? <>
+      <g transform="translate(280 150) rotate(-23)">
+        <path stroke-dasharray="6 5" d="M-320 0H320M-154-95H140M-154 95H140" opacity=".45"/>
+        {[-110,-76,-42,66,100].map((x,i) =>
+          <g transform={'translate('+x+' 0)'} class:list={[i>2 && 'ink']}>
+            <path fill="var(--board)" d="M-15-95a48 95 0 0 0 0 190H0V-95Z"/>
+            <path d="M-10-95a48 95 0 0 0 0 190M-6-95a48 95 0 0 0 0 190" opacity=".65"/>
+            <ellipse rx="48" ry="95" fill="var(--board)"/>
+            <ellipse rx="44" ry="88"/>
+            <ellipse rx="39" ry="79" opacity=".5"/>
+            <ellipse rx="22" ry="44" />
+            <ellipse rx="17" ry="34" opacity=".55"/>
+            <ellipse rx="10" ry="20" />
+            <path d="M0-20A10 20 0 0 1 0 20A15 23 0 0 0 0-20Z" fill="currentColor"/>
+            {Array.from({length:24},(_,j) => {
+              const t = Math.PI*j/12;
+              return <path d={'M'+42*Math.cos(t)+' '+84*Math.sin(t)+'L'+39*Math.cos(t)+' '+79*Math.sin(t)} />
+            })}
+          </g>)}
+        <path d="M-31 0H47m-10 -7 10 7-10 7" class="ink" stroke-width="2"/>
+      </g>
+      <path d="M152 147 104 73H43M386 153l65 76h65" stroke-width="1"/>
+      <circle cx="152" cy="147" r="3" fill="currentColor"/><circle cx="386" cy="153" r="3" class="ink" fill="currentColor"/>
+      <text x="43" y="61">03 SETS</text><text x="516" y="250" text-anchor="end" class="ink">02 MOVED</text>
+    </> : <>
+      <path d="M25 218 448 6M112 295 535 83M66 74 480 281M95 155 360 288M130 94v112M440 94v112" stroke-dasharray="5 6" opacity=".45"/>
+      {[2,1,0].map((n) => <g transform={'translate(280 '+(91+n*56)+') scale(1 .5) rotate(-45)'} class:list={[n===0 && 'ink']}>
+        <rect x="-126" y="-89" width="252" height="178" fill="var(--board)" stroke-width="2"/>
+        <path d="M-126-88v8M-126 89v7h252v-7M-126 96l-5-5v-178l5-2" stroke-width="1.5" fill="var(--board)"/>
+        <path d="M-100-58H-5" stroke-width="8"/>
+        <path d="M-100-30H90M-100-16H68M-100-2H85M-100 12H38M-100 40H10M-100 54H-35" stroke-width="2.5"/>
+        {n===0 && <g stroke-width="3"><circle cx="72" cy="48" r="24"/><path d="M60 47l8 9 17-17" stroke-width="4"/></g>}
+      </g>)}
+      <path d="M145 84 108 47H43M382 231h135" />
+      <circle cx="145" cy="84" r="3" fill="currentColor" class="ink"/><circle cx="382" cy="231" r="3" fill="currentColor"/>
+      <text x="43" y="35" class="ink">V.03</text><text x="516" y="252" text-anchor="end">V.01</text>
+    </>}
+  </svg>
+</div>

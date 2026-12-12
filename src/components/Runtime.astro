@@ -1,0 +1,31 @@
+---
+const blocks = Array.from({length:6}, (_, i) => 87 + i*69);
+---
+<figure class="runtime">
+  <svg viewBox="0 0 540 266" role="img" aria-label="The old calculation took six five-minute intervals. The new one takes one.">
+    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M56 59v155M470 59v66M125 162v53M56 175h414" stroke-dasharray="4 5" opacity=".52"/>
+      <path d="M56 79h414m-414 6V73m414 12V73M56 194h69m-69 6v-12m69 12v-12"/>
+      <path d="m51 84 10-10m404 10 10-10"/>
+      {blocks.map((x, i) => (
+        <g transform={'translate('+x+' 135)'} class:list={{ink:i===0}}>
+          <path d="M-31-9 -3-25H40L12-9V40H-31Z" fill="var(--bg)" />
+          <path d="M12 -9L40-25V24L12 40Z" fill="var(--bg)"/>
+          <path d="M-31-9H12"/>
+          {Array.from({length:9},(_,j) => <path d={'M12 '+(-4+j*5)+'l28-16'} opacity=".55" stroke-width=".8" />)}
+          <path d="M-31-9 -3-25H40V24L12 40H-31ZM-27 -5H8V36H-27Z" />
+          <path d="M-21 1h5m-5 5h5m-5 5h5M-5 29H2" stroke-width="1.8"/>
+        </g>
+      ))}
+      <g class="ink"><path d="M56 194h69m-74 5 10-10m59 10 10-10" stroke-width="1.7"/></g>
+    </g>
+    <g fill="currentColor" class="labels">
+      <text x="55" y="58">Before · 30 min</text>
+      <text x="55" y="225" class="ink">After · 5 min</text>
+    </g>
+  </svg>
+  <figcaption>
+    <h3>From 30 minutes to 5</h3>
+    <p>At Bosch, a calculation for Power BI reports and internal web services took half an hour. I built a service with FastAPI, Polars and SQL that ran it in five minutes.</p>
+  </figcaption>
+</figure>

@@ -1,0 +1,32 @@
+{
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@types/node": "^24.19.5",
+    "astro": "^6.4.8",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  },
+  "name": "boldizsar-nagy",
+  "version": "3.0.0",
+  "engines": { "node": ">=24" },
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:vercel": "node scripts/vercel-build.mjs",
+    "build:production": "astro build --config astro.production.config.mjs && node scripts/verify-release.mjs production",
+    "check:preview": "node scripts/verify-release.mjs preview",
+    "check:production": "node scripts/verify-release.mjs production",
+    "test:config": "node --test scripts/domain.test.mjs",
+    "test:production": "npm run check:production && node scripts/test-built.mjs",
+    "check": "astro check",
+    "preview": "astro preview",
+    "test": "node scripts/verify.mjs"
+  },
+  "private": true
+}

@@ -1,0 +1,63 @@
+---
+import { site } from '../site';
+---
+<div class="portrait">
+  <div class="print">
+    {site.portrait.map((path, i) => <img
+      src={path + '.webp'}
+      srcset={path + '-480.webp 480w, ' + path + '-680.webp 680w, ' + path + '-900.webp 900w, ' + path + '-1080.webp 1080w, ' + path + '.webp 1365w'}
+      sizes="(max-width: 500px) 82vw, (max-width: 700px) 410px, (max-width: 1050px) 35.2vw, (max-width: 1428px) 33.6vw, 480px"
+      width="1365" height="2048" alt={i ? '' : site.name}
+      fetchpriority={i ? 'low' : 'high'}
+      aria-hidden={i ? 'true' : undefined} />)}
+  </div>
+  <button class="colour" hidden><span>Show colour</span></button>
+  <svg class="lettering" aria-hidden="true" viewBox="0 0 310 160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-10 150 85)">
+      <path stroke-width="5" d="M25 67C-4 66 64 17 104 22C147 28 75 65 48 73C120 51 142 96 24 118C-1 122 22 107 52 100"/>
+      <path stroke-width="6.5" d="M74 39Q46 76 31 109"/>
+      <path stroke-width="5" d="M88 93Q108 78 124 78C112 76 95 105 111 103C124 102 139 68 123 82C112 93 148 87 158 71C209 -5 144 62 138 97C135 113 165 83 178 79C165 78 150 110 169 99Q190 85 215 36Q178 92 183 100Q188 106 222 77Q190 117 239 94L263 84M230 64l6 -6"/>
+      <path stroke-width="4" d="M56 133Q124 110 291 110Q196 116 156 129"/>
+    </g>
+  </svg>
+</div>
+<script>
+  const frame = document.querySelector<HTMLElement>('.portrait')!;
+  const control = frame.querySelector('button')!;
+  const image = frame.querySelectorAll('img')[1];
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  let pinned = false;
+  let over = false;
+  function paint() {
+    frame.classList.toggle('show', pinned || over);
+    control.querySelector('span')!.textContent = pinned ? 'Show black and white' : 'Show colour';
+  }
+  function load() {
+    if (image.naturalWidth) {
+      image.style.visibility = 'visible';
+      control.hidden = false;
+    }
+  }
+  image.addEventListener('load', load);
+  image.addEventListener('error', () => {
+    control.hidden = true;
+    image.style.visibility = 'hidden';
+  });
+  load();
+  frame.addEventListener('pointerenter', event => {
+    image.style.removeProperty('transition');
+    over = hover.matches && event.pointerType === 'mouse';
+    paint();
+  });
+  function exit() { over = false; paint(); }
+  frame.addEventListener('pointerleave', exit);
+  frame.addEventListener('pointercancel', exit);
+  hover.addEventListener('change', exit);
+  function toggleColour() {
+    pinned = !pinned;
+    over = false;
+    image.style.transition = pinned ? '' : 'none';
+    paint();
+  }
+  control.onclick = toggleColour;
+</script>

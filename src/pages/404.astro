@@ -1,0 +1,12 @@
+---
+import Page from '../components/Page.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site';
+---
+<Page missing title={'Page not found — ' + site.name} description="I can’t find that page. Head back to my selected work.">
+  <section class="missing">
+    <span class="eyebrow">Error 404</span>
+    <h1>I can’t find that page.</h1>
+    <a class="primary" href="/#work"><Icon name="back" /> Back to my work</a>
+  </section>
+</Page>

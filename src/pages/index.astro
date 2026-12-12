@@ -1,0 +1,132 @@
+---
+import { site, projects, expertise } from '../site';
+import Page from '../components/Page.astro';
+import Portrait from '../components/Portrait.astro';
+import Icon from '../components/Icon.astro';
+import Drawing from '../components/Drawing.astro';
+import Services from '../components/Services.astro';
+import Runtime from '../components/Runtime.astro';
+import '../styles/home.css';
+
+const profiles = [{name:'LinkedIn', href:site.linkedin}, {name:'GitHub', href:site.github}];
+const lifts = [
+  {name:'Squat', weight:190},
+  {name:'Bench press', weight:160},
+  {name:'Deadlift', weight:230},
+];
+const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
+---
+<Page home title={site.name + ' — ' + site.role} description={site.summary}>
+  <section class="intro" aria-labelledby="name">
+    <div class="identity">
+      <h1 id="name">{site.name}</h1>
+      <p>{site.role}</p>
+    </div>
+    <Portrait />
+    <div class="hello">
+      <p>I’m a data engineer at Bosch. Before that, I worked in business analytics at Tesco.</p>
+      <p>I build data platforms, backend services and AI tools. I’m particularly interested in automating routine work, from data checks to weekly reports.</p>
+      <p>Outside work, I compete in <a class="inline" href="#powerlifting">powerlifting</a> and coach strength athletes.</p>
+      <div class="connections">
+        <a class="write" href={'mailto:' + site.email + '?subject=Project%20enquiry'}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/>
+          </svg>
+          Email me
+        </a>
+        {profiles.map(({name,href}) => <a href={href}>{name} <Icon name="arrow" size={16}/></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section" id="work">
+    <h2>Selected work</h2>
+    <div class="projects">
+      {projects.map(p => <article>
+        <a href={'/' + p.slug + '/'} class="project">
+          <Drawing slug={p.slug} />
+          <div class="project-title"><h3>{p.name}</h3><span class="tag">{p.status}</span><Icon name="next" size={28}/></div>
+        </a>
+        <p>{p.summary}</p>
+      </article>)}
+    </div>
+  </section>
+  <Services />
+  <section class="section" id="background">
+    <h2>Background</h2>
+    <div class="experience">
+      <div class="employer">
+        <h3>Bosch</h3>
+        <div class="position"><strong>Senior Data Engineer Intern</strong><span>Feb 2026 – present</span></div>
+        <div class="position"><strong>Data Engineer Intern</strong><span>Aug 2025 – Feb 2026</span></div>
+        <p>I work on the data pipelines and API behind a platform for tracking requirements and generating reports.</p>
+      </div>
+      <Runtime />
+      <div class="employer">
+        <h3>Tesco</h3>
+        <div class="position"><strong>CE Data Analyst / Insight Manager</strong><span>2024 – 2025</span></div>
+        <p>In this part-time role, I analysed the product range in Tesco Express stores and automated recurring reports.</p>
+      </div>
+      <div class="education">
+        <h3>Corvinus University of Budapest</h3>
+        <p>I’m studying for a BSc in Business Informatics. {site.exchange}</p>
+      </div>
+    </div>
+    <section class="expertise" aria-labelledby="expertise-title">
+      <h3 id="expertise-title">Technical expertise</h3>
+      <dl>
+        {expertise.map(([area, tools]) => (
+          <div>
+            <dt>{area}</dt>
+            <dd>{tools.map(tool => tool.replaceAll(' ', '\u00a0')).join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <div class="lifting" id="powerlifting">
+      <div>
+        <h3>Powerlifting</h3>
+        <p>One of the athletes I coached qualified for the European Championships. I built <a class="inline" href="/coaching/">Coaching</a> to help me adjust training plans.</p>
+      </div>
+      <dl aria-label="My competition lifts">
+        {lifts.map(({name,weight}) => <div><dt>{name}</dt><dd>{weight}<span> kg</span></dd></div>)}
+        <div><dt>Meet total</dt><dd>{total}<span> kg</span></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="section" id="contact">
+    <h2>Contact</h2>
+    <div class="closing">
+      <p>I’m open to freelance projects, collaborations and engineering roles.</p>
+      <div>
+        <div class="contact-row">
+          <a class="mail" href={'mailto:' + site.email}>{site.email}</a>
+          <button class="copy" aria-label="Copy email address" title="Copy email address" hidden><Icon name="copy" /></button>
+          <span class="feedback" role="status"></span>
+        </div>
+        <div class="connections">
+          {profiles.map(({name,href}) => <a href={href}>{name} <Icon name="arrow" size={16}/></a>)}
+          <a href={site.cv} download>Download CV <Icon name="download" size={16}/></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Page>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  const mail = document.querySelector<HTMLAnchorElement>('.mail')!;
+  const message = document.querySelector('.feedback')!;
+  let timer: number;
+  copy.hidden = false;
+  copy.onclick = async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(mail.innerText);
+      message.textContent = 'Email copied';
+    } catch {
+      const selection = window.getSelection();
+      selection?.selectAllChildren(mail);
+      message.textContent = 'Select and copy the address manually.';
+    }
+    timer = window.setTimeout(() => message.textContent = '', 5000);
+  };
+</script>

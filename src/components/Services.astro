@@ -1,0 +1,64 @@
+---
+import Diagram from './ServiceDiagram.astro';
+import Icon from './Icon.astro';
+const examples = [
+  ['Data engineering', 'When sales and stock reports disagree, I find where the numbers diverge and add a check that flags the next mismatch.'],
+  ['Process automation', 'A single scheduled job can download the week’s files, check the totals and email the finished report.'],
+  ['AI integration', 'I connect an AI assistant to your existing tools. It can look up an order and prepare a reply for someone on your team to approve.'],
+  ['Business intelligence', 'I help teams agree on how to calculate revenue, then build a report that shows which orders make up each total.'],
+  ['Custom software', 'If requests get lost in email, I can build a tool that shows who’s handling each one, what changed and who approved it.'],
+] as const;
+---
+<section class="section" id="services">
+  <h2>What I build</h2>
+  <div class="examples">
+    {examples.map(([label, explanation], i) =>
+      <div class="service">
+        <h3>
+          <button type="button" disabled aria-controls={'example-' + i}>
+            {label}<Icon name="next" size={22} />
+          </button>
+        </h3>
+        <div id={'example-' + i} class="answer">
+          <p>{explanation}</p>
+          <Diagram index={i} />
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+<script>
+  const group = document.querySelector<HTMLElement>('.examples')!;
+  const buttons = Array.from(group.querySelectorAll('button'));
+  const panels = Array.from(group.querySelectorAll<HTMLElement>('.answer'));
+  function choose(index: number) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-expanded', String(i === index));
+      button.setAttribute('aria-disabled', String(i === index));
+      panels[i].hidden = i !== index;
+    });
+  }
+  buttons.forEach((button, i) => {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      if (!panels[i].hidden) return;
+      choose(i);
+      const {top} = button.getBoundingClientRect();
+      if (top < 0 || top > window.innerHeight * 0.6) button.scrollIntoView({block:'start'});
+    });
+    button.addEventListener('keydown', (event) => {
+      const index = buttons.indexOf(button);
+      const positions: Record<string,number> = {
+        ArrowUp: (index + buttons.length - 1) % buttons.length,
+        ArrowDown: (index + 1) % buttons.length,
+        Home: 0, End: buttons.length - 1
+      };
+      if (Object.hasOwn(positions,event.key)) {
+        event.preventDefault();
+        buttons[positions[event.key]].focus();
+      }
+    });
+  });
+  group.classList.add('interactive');
+  choose(0);
+</script>

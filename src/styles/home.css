@@ -1,0 +1,241 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('/fonts/newsreader.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('/fonts/newsreader-ext.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-024F;
+}
+.home {
+  --serif: Newsreader, Georgia, serif;
+  --body: clamp(1rem, 1.24vw, 1.125rem);
+}
+.home header {border:0}
+.intro {
+  display:grid;
+  grid-template-columns:40% 49%;
+  grid-template-rows:1fr auto auto 1fr;
+  column-gap:11%;
+  padding:clamp(32px,3vw,46px) 0 clamp(56px,5.5vw,84px);
+}
+.identity {grid-area:2/2}
+.identity h1 {
+  font:410 min(5.85vw,84px)/1.07 var(--serif);
+  letter-spacing:-.026em;
+  word-spacing:.024em;
+  margin-left:-.035em;
+}
+.identity p {font-size:clamp(19px,1.67vw,24px);color:var(--accent);letter-spacing:-.025em;font-weight:600}
+.hello {grid-area:3/2;margin-top:clamp(20px,2.1vw,32px)}
+.hello p {font-size:clamp(17px,1.41vw,20px);line-height:1.55;letter-spacing:-.014em;max-width:49ch}
+.hello p+p {margin-top:16px}
+.hello p:last-of-type {color:var(--muted)}
+.inline {display:inline;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:var(--wire)}
+.inline:hover {text-decoration-color:currentColor}
+.connections {display:flex;gap:clamp(22px,2.4vw,36px);align-items:center;flex-wrap:wrap;font-size:1rem;font-weight:650;letter-spacing:-.018em}
+.hello .connections {margin-top:clamp(16px,1.8vw,28px)}
+.connections a {min-height:44px;gap:7px}
+.connections .write {color:var(--accent);gap:10px}
+.connections .write:hover {color:var(--fg)}
+.connections a:hover .arrow {transform:translate(1px,-1px)}
+.connections .arrow {transition:transform .2s}
+
+/* The two print layers share a single crop. The lettering sits in the gutter. */
+.portrait {grid-area:1/1/-1/2;position:relative;width:100%;aspect-ratio:.845;align-self:center}
+.print {position:absolute;inset:0;background:var(--board);overflow:hidden;border-radius:3px}
+.print img {width:100%;height:100%;object-fit:cover;object-position:50% 12%;position:absolute;inset:0}
+.print img+img {opacity:0;visibility:hidden;transition:opacity 450ms cubic-bezier(.36,0,.24,1)}
+.show .print img+img {opacity:1}
+.lettering {position:absolute;right:-11%;bottom:12%;width:53%;color:#ff6027;pointer-events:none}
+.colour {
+  position:absolute;bottom:14px;left:14px;
+  min-height:44px;min-width:44px;justify-content:center;
+  padding:10px 14px;background:#141414;color:white;border-radius:3px;
+  font-size:.875rem;line-height:1.3;
+}
+.colour:before {content:'';border:1.5px solid currentColor;border-radius:50%;width:15px;height:15px;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.colour:focus-visible {outline-color:white;box-shadow:0 0 0 10px #141414}
+@media (hover:hover) and (pointer:fine) {
+  .colour:not(:focus-visible) {opacity:0;pointer-events:none}
+}
+@media (hover:none), (pointer:coarse) {
+  .colour:not(:focus-visible) {border-radius:50%;padding:0}
+  .colour:not(:focus-visible) span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* Services */
+.examples {position:relative}
+.service h3 {font-weight:550;font-size:clamp(22px,2.16vw,32px);line-height:1.3}
+.service button {
+  min-height:clamp(56px,4.7vw,68px);
+  width:100%;justify-content:space-between;text-align:left;letter-spacing:-.035em;
+  scroll-margin-top:24px;
+}
+.service button[aria-expanded=true] {color:var(--accent);cursor:default}
+.service button[aria-expanded=false] {color:var(--text)}
+.service button[aria-expanded=false]:is(:focus-visible,:hover) {color:var(--accent)}
+.service button:disabled {color:var(--fg);cursor:auto;opacity:1}
+.service button:disabled svg {display:none}
+.service button[aria-expanded=false] svg {color:var(--muted);width:18px}
+.service button[aria-expanded=false]:is(:focus-visible,:hover) svg {color:var(--accent)}
+.answer p,.experience p,.lifting p {font-size:var(--body);letter-spacing:-.01em;line-height:1.65}
+.answer p {max-width:46ch;margin:0 0 20px}
+.service-art {display:block;width:100%;color:var(--wire)}
+.service-art .guides {stroke-dasharray:4 6;opacity:.48;stroke-width:1}
+.service:not(:last-child) {border-bottom:1px solid var(--line)}
+@media (min-width:701px) {
+  .examples.interactive {
+    display:grid;
+    grid-template-columns:45% 48%;
+    column-gap:7%;
+    grid-template-rows:repeat(5,1fr);
+  }
+  .interactive .service {display:contents}
+  .interactive .service h3 {grid-column:1}
+  .interactive .service:not(:last-child) h3 {border-bottom:1px solid var(--line)}
+  .interactive .service button {height:100%}
+  .interactive .answer {
+    grid-area:1/2/6/3;
+    display:flex;
+    flex-direction:column-reverse;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+  }
+  .interactive .answer p {width:min(100%,45ch);margin:0;min-height:4.95em}
+  .interactive .service-art {width:86%}
+  .examples:not(.interactive) .answer {display:flex;align-items:center;justify-content:space-between}
+  .examples:not(.interactive) svg {width:40%}
+}
+
+/* Experience, computation and competition record */
+.experience,.lifting,.closing {display:grid;grid-template-columns:45% 48%;column-gap:7%;align-items:start}
+#background h3 {font-size:clamp(22px,1.9vw,28px);font-weight:650;letter-spacing:-.035em;line-height:1.24}
+.position {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-top:8px;line-height:1.45}
+.position strong {font-weight:650}
+.position span {font:normal .875rem/1.5 var(--mono);color:var(--muted)}
+.experience {row-gap:34px;grid-template-rows:auto auto auto}
+.employer p,.education p,.lifting p {margin-top:12px;color:var(--muted)}
+.runtime svg {display:block;color:var(--wire);width:100%}
+.runtime .labels {font:17px var(--mono)}
+.runtime .labels .ink {fill:var(--accent)}
+.runtime {grid-area:1/2/4/3;align-self:center;padding:0 0 8px}
+.runtime figcaption {margin:8px auto 0;width:80%}
+.runtime p {margin-top:12px}
+.expertise,.lifting {border-top:1px solid var(--line);margin-top:clamp(42px,4.5vw,68px);padding-top:clamp(32px,3.8vw,54px)}
+.expertise {display:grid;grid-template-columns:30% 70%;align-items:baseline}
+.expertise dl,.expertise dd {margin:0}
+.expertise dl {display:grid;gap:12px;font-size:var(--body);line-height:1.55;letter-spacing:-.01em}
+.expertise dl div {display:grid;grid-template-columns:31.43% 1fr;align-items:baseline}
+.expertise dt {font-weight:650;letter-spacing:-.02em}
+.expertise dd {color:var(--muted);text-wrap:pretty}
+.lifting {align-items:center}
+.lifting dl {margin:0;display:flex;justify-content:space-between;gap:12px}
+.lifting dt {color:var(--muted);font-size:.9375rem}
+.lifting dd {font:440 clamp(32px,3.1vw,46px)/1 var(--serif);font-variant-numeric:lining-nums;margin:12px 0 0;letter-spacing:-.045em;white-space:nowrap}
+.lifting dd span {font:500 1rem Manrope,sans-serif;letter-spacing:-.02em;margin-left:.23em}
+.lifting dl div:last-child dd {color:var(--accent)}
+
+/* Contact */
+.closing>p {font:430 clamp(31px,2.9vw,44px)/1.2 var(--serif);letter-spacing:-.03em;color:var(--fg)}
+.contact-row {gap:16px;position:relative}
+.mail {font-size:min(2.4vw,34px);color:var(--accent);line-height:1.25;letter-spacing:-.04em;font-weight:600;user-select:all;min-height:44px}
+.mail:hover {text-decoration:underline;text-underline-offset:.18em}
+.feedback {position:absolute;top:100%;left:0;margin-top:4px;font-size:14px}
+.closing .connections {margin-top:32px}
+
+@media(max-width:1140px) {
+  .expertise {display:block}
+  .expertise h3 {margin-bottom:24px}
+  .expertise dl div {grid-template-columns:max(27%,11.5rem) 1fr}
+}
+@media(max-width:1050px) {
+  .intro {grid-template-columns:40% 51%;column-gap:9%}
+  .identity h1 {font-size:6.25vw}
+  .hello p+p {margin-top:12px}
+  .connections {font-size:.9375rem;gap:20px}
+  .portrait {aspect-ratio:.79}
+  .lettering {bottom:15%}
+  .experience,.lifting,.closing {grid-template-columns:47% 48%;column-gap:5%}
+  .runtime figcaption {width:92%}
+  .runtime .labels {font-size:20px}
+  .lifting dl {gap:8px}
+  .lifting dt {font-size:.875rem}
+  .lifting dd span {font-size:.875rem}
+  .contact-row {gap:10px}
+  .closing .connections {gap:14px;font-size:.875rem}
+}
+@media(min-width:701px) and (max-width:1100px), (max-width:500px) {
+  .position {align-items:start;flex-direction:column}
+  .position+.position {margin-top:14px}
+}
+@media(min-width:701px) and (max-width:900px) {
+  .home header nav {gap:2.5vw}
+  .home header .cv {margin-left:2.5vw}
+  .identity h1 {font-size:6.25vw}
+  .hello p {font-size:1rem}
+  .portrait {aspect-ratio:.73}
+  .lifting {grid-template-columns:42% 54%;gap:4%}
+  .runtime .labels {font-size:23px}
+  .connections {gap:16px;font-size:.875rem}
+  .closing .connections {row-gap:0}
+  .closing .connections a {gap:4px}
+}
+@media(max-width:700px) {
+  .intro {display:flex;flex-direction:column;gap:20px;padding:16px 0 44px}
+  .identity h1 {font-size:12.9vw;line-height:1.1}
+  .portrait {max-width:410px;width:92%;align-self:start;aspect-ratio:.96}
+  .lettering {bottom:8%}
+  .hello {margin:0}
+  .hello p {font-size:1.0625rem;line-height:1.5;max-width:none}
+  .connections {gap:clamp(18px,6.2vw,28px)}
+  .connections a {gap:5px}
+  .examples .service-art {max-width:370px;margin:0 auto 20px}
+  .service button[aria-expanded=true] svg {transform:rotate(90deg)}
+  .service button[aria-expanded=true] {min-height:56px}
+  .answer p {max-width:none;margin-bottom:12px}
+  .experience,.lifting,.closing {grid-template-columns:1fr;gap:32px}
+  .runtime {grid-area:auto;padding:0}
+  .runtime figcaption {width:100%;margin-top:10px}
+  .runtime .labels {font-size:21px}
+  .lifting dl {max-width:460px;width:100%}
+  .lifting dd {font-size:clamp(29px,7vw,35px)}
+  .lifting dt,.lifting dd span {font-size:.8125rem}
+  .closing>p {max-width:22em}
+  .mail {font-size:min(5.7vw,30px)}
+  .closing .connections {gap:0 20px}
+  .copy {width:40px;height:40px}
+}
+@media(max-width:440px) {
+  .hello p {font-size:1rem}
+  .runtime .labels {font-size:24px}
+}
+@media(max-width:630px) {
+  .expertise dl {gap:16px}
+  .expertise dl div {display:block}
+  .expertise dt {margin-bottom:3px}
+}
+@media (max-width:480px) {
+  .home header nav {gap:clamp(9px,calc(10vw - 27px),14px)}
+  .home header .theme {margin-left:3vw}
+  .home .brand svg {width:40px}
+}
+@media(max-width:379px) {
+  .home header {font-size:12px}
+}
+@media(max-width:349px) {
+  .home header {flex-wrap:wrap;height:auto;padding:10px 0 4px;font-size:14px}
+  .home header nav {order:1;width:100%;justify-content:space-between}
+}
+@media(max-width:375px) {
+  .connections,.closing .connections {gap:0 14px;font-size:.875rem}
+  .closing .connections a {gap:4px}
+  .lifting dl {gap:4px}
+  .lifting dd {font-size:26px}
+  .lifting dt {font-size:.75rem}
+}

@@ -1,0 +1,96 @@
+---
+import { site, expertise } from '../site';
+import Icon from './Icon.astro';
+import '../styles/site.css';
+interface Props { title: string; description: string; missing?: boolean; home?: boolean }
+const { title, description, missing, home } = Astro.props;
+const canonical = site.origin && !missing ? new URL(Astro.url.pathname, site.origin) : undefined;
+const origin = site.origin || import.meta.env.PUBLIC_PREVIEW_ORIGIN;
+const url = origin && !missing ? new URL(Astro.url.pathname, origin).href : undefined;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: 'Boldi',
+  jobTitle: 'Senior Data Engineer Intern',
+  worksFor: { '@type': 'Organization', name: 'Bosch' },
+  url,
+  image: origin ? new URL(site.portrait[0] + '.webp', origin).href : undefined,
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: expertise.map(([area]) => area),
+};
+---
+<!doctype html>
+<html lang="en" data-theme={site.theme}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline>
+    try {
+      const t = localStorage.getItem('bn-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  {home && <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {url && <meta property="og:url" content={url} />}
+  <meta property="og:image" content={origin ? new URL(site.social, origin) : site.social} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={site.name + ', ' + site.role} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {home && <script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />}
+</head>
+<body id="top" class:list={{home}}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="/" aria-label={site.name + ' home'}>
+      <svg viewBox="0 0 74 40" width="62" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M1 2H17C31 2 34 15 26 19C36 23 32 38 18 38H1ZM10 10V16H17C22 16 22 10 17 10ZM10 23V30H18C24 30 24 23 18 23ZM33 2H42L54 23V2H63V38H54L42 17V38H33Z"/>
+        <circle cx="70" cy="34" r="4" fill="var(--accent)"/>
+      </svg>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      {home && <a class="services-link" href="/#services">Services</a>}
+      <a href="/#background">Background</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="cv" href={site.cv} download>Download CV <Icon name="download" size={16}/></a>
+    <button class="theme" hidden aria-label="Switch to light theme"><Icon name="sun" size={20}/><Icon name="moon" size={20}/></button>
+  </header>
+  <main id="main" class="wrap" tabindex="-1"><slot /></main>
+  <footer class="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#top">Back to top <Icon name="down" size={16}/></a></footer>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector<HTMLButtonElement>('.theme')!;
+    const label = () => {
+      const target = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      toggle.setAttribute('aria-label', 'Switch to ' + target + ' theme');
+      toggle.title = toggle.getAttribute('aria-label')!;
+    };
+    toggle.hidden = false;
+    label();
+    toggle.onclick = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      label();
+      try { localStorage.setItem('bn-theme', root.dataset.theme); } catch {}
+    };
+    window.addEventListener('pageshow', () => {
+      try {
+        const saved = localStorage.getItem('bn-theme');
+        if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+      } catch {}
+      label();
+    });
+  </script>
+</body>
+</html>

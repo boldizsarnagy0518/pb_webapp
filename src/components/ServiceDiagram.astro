@@ -1,0 +1,90 @@
+---
+interface Props { index: number }
+const {index} = Astro.props;
+const circle = (r: number, degrees: number) => [r*Math.cos(degrees*Math.PI/180),r*Math.sin(degrees*Math.PI/180)].join(',');
+---
+<svg class="service-art" aria-hidden="true" viewBox="0 0 540 340" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+  {index === 0 && <>
+    <path d="M42 117 251 12M40 232 253 339M270 304 506 186M423 49v256M142 49v252" class="guides" />
+    {[0,1,2].map(n=><g transform={'translate(138 '+(94+n*76)+')'}>
+      <path d="M71 0 136 32.5 223 76" class="guides"/>
+      <path d="M-84 0 16-50 86-15v10l-100 50-70-35z" fill="var(--bg)"/>
+      <path d="M-84 0-14 35 86-15M-14 35v10M-60-1 18-40M-50 4 28-35M-40 9 38-30M-30 14 48-25M-20 19 58-20M-36-16 21 13M-7-31 50-2"/>
+    </g>)}
+    <g class="ink">
+      <path d="M186 5 285 55Q294 60 304 55L375 20" transform="translate(0 90)"/>
+      <path d="M186 171 285 121Q296 115 308 121L374 154M186 247 285 197Q296 191 308 197L374 230"/>
+      {[95,171,247].map(y=><circle cx="186" cy={y} r="4" fill="var(--accent)"/>)}
+      {[119,163,207].map((y,i)=><g transform={'translate(408 '+y+')'}>
+        <path d="M-75 0V39A75 35 0 0 0 75 39V0" fill="var(--bg)"/>
+        <ellipse rx="75" ry="35" fill="var(--bg)"/>
+        <ellipse rx="64" ry="28" opacity={i === 0 ? 1 : .45}/>
+        <path d="M-75 31A75 35 0 0 0 75 31M47 40l12-6m-12 11 12-6" />
+        <circle cx="-44" cy="45" r="2" fill="currentColor"/>
+      </g>)}
+    </g>
+  </>}
+  {index === 1 && <>
+    <g transform="translate(270 170)">
+      <path d="M-205 0H205M0-153V153" class="guides" />
+      <circle r="114" class="guides"/>
+      {Array.from({length:60},(_,i)=><path d={'M'+circle(123,i*6)+'L'+circle(i%5===0?135:128,i*6)} />)}
+      {[0,180].map(angle=><g class="ink" transform={'rotate('+angle+')'}>
+        <path stroke-width="2.2" d="M-98-18a100 100 0 0 1 190-21l-15-6m15 6 4-16"/>
+      </g>)}
+      <g transform="rotate(-13)">
+        {[12,6,0].map(x=><path transform={'translate('+x+' '+x+')'} d="M-46-63H22L46-39V63H-46Z" fill="var(--bg)"/>)}
+        <path d="M22-63V-39H46M-32-37H1M-32-18H32M-32-6H32M-32 6H14M-32 18H26"/>
+        <path class="ink" d="m5 39 8 7 19-17" stroke-width="2.5"/>
+      </g>
+    </g>
+  </>}
+  {index === 2 && <>
+    <path d="M32 211 320 67M222 304 518 156M38 129 370 295M189 25 509 185" class="guides"/>
+    <g transform="translate(149 151) skewY(-25)">
+      <path d="M-82-61H78l12 10V56H-5l-43 30v-9l-10-21h-18l-6-10Z" fill="var(--bg)"/>
+      <path d="M-82 46H-48V76L-14 46H78V-61M78 46l12 10M-14 46l9 10"/>
+      <path d="M-54-28H42M-54-10H21M-54 8H34"/>
+    </g>
+    <path d="M215 163l79 39 36-18M210 188l83 42 79-40"/>
+    <circle cx="215" cy="163" r="3" fill="currentColor"/>
+    <circle cx="210" cy="188" r="3" fill="currentColor"/>
+    <g class="ink" transform="translate(403 166) skewY(-25)">
+      {[-24,-16,-8,0].map(x=><circle cx={x} r="75" fill="var(--bg)"/>)}
+      <circle r="64"/><circle r="55" class="guides"/>
+      <path d="M-31 0-9 22 32-19M-31 7-9 29 32-12" stroke-width="2.5"/>
+    </g>
+  </>}
+  {index === 3 && <>
+    <path d="M31 240 410 50M79 300 468 106M148 87V257M225 47V245M302 26V222" class="guides"/>
+    <path d="M54 239 328 102 413 144 139 281Z" fill="var(--bg)"/>
+    {[55,100,81,120].map((height,i)=>
+      <g transform={'translate('+(98+i*65)+' '+(232-i*32.5)+')'}>
+        <path d={'M0 0v-'+height+'l30-15 33 16.5v'+height+'l-30 15Z'} fill="var(--bg)"/>
+        <path d={'M0-'+height+'l33 16.5 30-15M33 16.5v-'+height} />
+        {Array.from({length:Math.floor(height/6)},(_,j)=><path d={'M33 '+(12-j*6)+'l30-15'} opacity=".55"/>)}
+      </g>)}
+    <g class="ink" transform="translate(338 145) rotate(-14)">
+      <path d="m41 76 63 81q13 5 21-14L62 62Z" fill="var(--bg)"/>
+      <path d="m50 71 64 82m-21-10q15-1 21-16"/>
+      <ellipse cx="-8" rx="77" ry="94"/>
+      <ellipse rx="77" ry="94" fill="var(--accent)" fill-opacity=".08"/>
+      <ellipse rx="69" ry="85"/>
+      <path d="M0-18v36m-18-18h36"/>
+    </g>
+  </>}
+  {index === 4 && <>
+    <path d="M35 165 338 14M50 241 229 330M158 330 500 159M334 11V300" class="guides"/>
+    <g transform="translate(98 152) skewY(-25)">
+      <path d="M0 0H271l13 15v153H13L0 153Z" fill="var(--bg)"/>
+      <path d="M0 0V153H271V0M271 153l13 15M0 30H271M72 30V153M15 50h41M15 66h34M15 82h40M15 98h23"/>
+      {[16,29,42].map(x=><circle cx={x} cy="15" r="3"/>)}
+      <path d="M93 50H249V135H93Z" class="guides"/>
+      <g class="ink">
+        <path d="M93 50l80 69m76-69 80 69M93 135l80 69m76-69 80 69" class="guides" />
+        <path d="M173 119H329V204H173Z" fill="var(--bg)"/>
+        <path d="M188 137h36m-36 13h92m-92 13h73m13 13h39v14h-39zM173 204l7 7h156v-85l-7-7m0 85 7 7"/>
+      </g>
+    </g>
+  </>}
+</svg>

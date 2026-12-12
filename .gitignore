@@ -1,0 +1,41 @@
+# Dependencies, local tooling and generated files
+node_modules/
+dist/
+.astro/
+.vercel/
+.netlify/
+.cache/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private review material, backups and exports
+review/
+releases/
+tmp/
+temp/
+*.zip
+*.tar
+*.tgz
+*.tar.gz
+*.bak
+*.tmp
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
