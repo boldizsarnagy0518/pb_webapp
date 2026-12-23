@@ -7,7 +7,7 @@ const [mode, root = 'dist'] = process.argv.slice(2);
 assert(['preview','production'].includes(mode), 'Use preview or production');
 const production = mode === 'production';
 const origin = production ? productionOrigin() : null;
-const routes = ['/', '/coaching/', '/contentops/'];
+const routes = ['/', '/coaching/', '/contentops/', '/weir/'];
 const read = file => readFileSync(join(root,file),'utf8');
 const titles = new Set(), descriptions = new Set();
 const pages = new Map();

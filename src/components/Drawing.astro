@@ -1,10 +1,11 @@
 ---
-interface Props { slug: string }
-const coaching = Astro.props.slug === 'coaching';
+import type { projects } from '../site';
+interface Props { slug: typeof projects[number]['slug'] }
+const { slug } = Astro.props;
 ---
 <div class="drawing" aria-hidden="true">
   <svg viewBox="0 0 560 300" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
-    {coaching ? <>
+    {slug === 'coaching' && <>
       <g transform="translate(280 150) rotate(-23)">
         <path stroke-dasharray="6 5" d="M-320 0H320M-154-95H140M-154 95H140" opacity=".45"/>
         {[-110,-76,-42,66,100].map((x,i) =>
@@ -27,8 +28,9 @@ const coaching = Astro.props.slug === 'coaching';
       </g>
       <path d="M152 147 104 73H43M386 153l65 76h65" stroke-width="1"/>
       <circle cx="152" cy="147" r="3" fill="currentColor"/><circle cx="386" cy="153" r="3" class="ink" fill="currentColor"/>
-      <text x="43" y="61">03 SETS</text><text x="516" y="250" text-anchor="end" class="ink">02 MOVED</text>
-    </> : <>
+      <text x="43" y="61">TARGET 7.5</text><text x="516" y="250" text-anchor="end" class="ink">LOGGED 9</text>
+    </>}
+    {slug === 'contentops' && <>
       <path d="M25 218 448 6M112 295 535 83M66 74 480 281M95 155 360 288M130 94v112M440 94v112" stroke-dasharray="5 6" opacity=".45"/>
       {[2,1,0].map((n) => <g transform={'translate(280 '+(91+n*56)+') scale(1 .5) rotate(-45)'} class:list={[n===0 && 'ink']}>
         <rect x="-126" y="-89" width="252" height="178" fill="var(--board)" stroke-width="2"/>
@@ -40,6 +42,25 @@ const coaching = Astro.props.slug === 'coaching';
       <path d="M145 84 108 47H43M382 231h135" />
       <circle cx="145" cy="84" r="3" fill="currentColor" class="ink"/><circle cx="382" cy="231" r="3" fill="currentColor"/>
       <text x="43" y="35" class="ink">V.03</text><text x="516" y="252" text-anchor="end">V.01</text>
+    </>}
+    {slug === 'weir' && <>
+      <path d="M22 209 423 8M86 287 535 63M116 33 530 240M184 99v145M384 29v250" stroke-dasharray="5 6" opacity=".45"/>
+      <path d="M48 211 451 10M48 223 451 22M95 243 498 42M95 255 498 54" opacity=".7"/>
+      <path d="M240 143 426 236M252 137 438 230M300 113 486 206M312 107 498 200" class="ink"/>
+      {[0,1,2,3,4].map(i => <g transform={'translate('+(110+i*75)+' '+(212-i*37.5)+')'}>
+        <path d="M-50 0 0-25 50 0V12L0 37-50 12Z" fill="var(--board)"/>
+        <path d="M-50 0 0 25 50 0M0 25V37M-37 0 0-18.5 37 0 0 18.5Z"/>
+        <path d="M-17 1 -10 4 -4-6 2 9 10-4 18 0" stroke-width="2"/>
+      </g>)}
+      <g transform="translate(384 190)" class="ink">
+        <path d="M-50 0 0-25 50 0V12L0 37-50 12Z" fill="var(--board)"/>
+        <path d="M-50 0 0 25 50 0M0 25V37M-37 0 0-18.5 37 0 0 18.5Z"/>
+        <ellipse rx="21" ry="10.5" />
+        <path d="M0-7V0L12 3" stroke-width="2"/>
+      </g>
+      <path d="M159 162 122 70H43M384 227 420 252H517"/>
+      <circle cx="159" cy="162" r="3" fill="currentColor"/><circle cx="384" cy="227" r="3" fill="currentColor" class="ink"/>
+      <text x="43" y="58">STREAM</text><text x="516" y="274" text-anchor="end" class="ink">LATE</text>
     </>}
   </svg>
 </div>

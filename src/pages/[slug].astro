@@ -4,22 +4,12 @@ import Icon from '../components/Icon.astro';
 import Drawing from '../components/Drawing.astro';
 import { projects, site } from '../site';
 export function getStaticPaths() {
-  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
 }
-const { project: p } = Astro.props;
-const coaching = p.slug === 'coaching';
-const other = projects[coaching ? 1 : 0];
-const example = coaching ? [
-  ['Plan 01', 'Monday', 'I prescribe five sets of three squats.'],
-  ['Log', 'Monday', 'I record three completed sets. Two remain unlogged.'],
-  ['Review', 'Proposal', 'I check the rest of the week and approve moving just those two sets.'],
-  ['Plan 02', 'Thursday', 'Two sets are now due. Monday’s three logged sets stay put.'],
-] : [
-  ['Idea', 'Source note', 'The sample log shows 3 of 5 sets completed on Monday.'],
-  ['V.01', 'First draft', '“I finished Monday’s session.”'],
-  ['V.02', 'Correction', '“I finished three sets.” I check this against the log and approve it.'],
-  ['V.03', 'New review', '“I finished three of five sets.” I review and approve this edit before copying it to LinkedIn.'],
-];
+const { project: p, next } = Astro.props;
 ---
 <Page title={p.name + ' — ' + site.name} description={p.summary}>
   <a class="return" href="/#work"><Icon name="back" size={17} /> Selected work</a>
@@ -38,13 +28,13 @@ const example = coaching ? [
         {p.sections.map(([title, body]) => <section><h2>{title}</h2><p>{body}</p></section>)}
       </div>
       <figure class="example">
-        <figcaption class="eyebrow">Illustration · {coaching ? 'Demo data' : 'Sample text'}</figcaption>
-        <h2>{coaching ? 'Five sets across two days' : 'One sentence, three drafts'}</h2>
+        <figcaption class="eyebrow">Illustration · {p.example.label}</figcaption>
+        <h2>{p.example.title}</h2>
         <ol>
-          {example.map(([key,title,body]) => <li><span>{key}</span><div><strong>{title}</strong><p>{body}</p></div></li>)}
+          {p.example.steps.map(([key,title,body]) => <li><span>{key}</span><div><strong>{title}</strong><p>{body}</p></div></li>)}
         </ol>
       </figure>
     </div>
   </article>
-  <div class="more"><a href="/#work"><Icon name="back" size={18}/> All work</a><a href={'/' + other.slug + '/'}>{other.name}<Icon name="next" /></a></div>
+  <div class="more"><a href="/#work"><Icon name="back" size={18}/> All work</a><a href={'/' + next.slug + '/'}>{next.name}<Icon name="next" /></a></div>
 </Page>

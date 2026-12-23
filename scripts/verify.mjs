@@ -8,7 +8,12 @@ import {tmpdir} from 'node:os';
 const baseURL=process.env.URL || 'http://127.0.0.1:4322';
 const channel=process.env.BROWSER || 'chrome';
 const browser=await chromium.launch({channel});
-const routes=['/','/coaching/','/contentops/','/404.html'];
+const projects=[
+  ['coaching','SetPrism','coaching'],
+  ['contentops','ContentOps','LinkedIn-Content-Creator'],
+  ['weir','Weir','weir-stream-engine'],
+];
+const routes=['/',...projects.map(([slug])=>'/'+slug+'/'),'/404.html'];
 const themes=['dark','light'];
 const links=new Set();
 const issues=[];
@@ -122,7 +127,7 @@ for(const href of links){
     if(url.pathname.endsWith('.pdf')) continue;
     if(new URL(page.url()).pathname!==url.pathname) await page.goto(url.pathname);
     if(url.hash) assert.equal(await page.locator(url.hash).count(),1,href);
-  } else assert(['mailto:boldi.nagy0518@gmail.com','mailto:boldi.nagy0518@gmail.com?subject=Project%20enquiry','https://github.com/boldizsarnagy0518','https://github.com/boldizsarnagy0518/coaching','https://github.com/boldizsarnagy0518/LinkedIn-Content-Creator','https://www.linkedin.com/in/nagy-boldizsar0518/'].includes(href),href);
+  } else assert(['mailto:boldi.nagy0518@gmail.com','mailto:boldi.nagy0518@gmail.com?subject=Project%20enquiry','https://github.com/boldizsarnagy0518',...projects.map(([,,repo])=>'https://github.com/boldizsarnagy0518/'+repo),'https://www.linkedin.com/in/nagy-boldizsar0518/'].includes(href),href);
 }
 for(const path of ['/favicon.svg','/images/social.png','/fonts/manrope-ext.woff2','/fonts/plex-ext.woff2','/fonts/newsreader.woff2','/fonts/newsreader-ext.woff2'])
   assert.equal((await context.request.get(path)).status(),200,path);
@@ -147,9 +152,13 @@ assert.equal(new URL(page.url()).hash,'#powerlifting');
 await page.locator('nav a').first().focus();
 await page.keyboard.press('Enter');
 assert.equal(new URL(page.url()).hash,'#work');
-for(const [i,slug] of ['coaching','contentops'].entries()){
+assert.deepEqual(await page.locator('.project h3').allTextContents(),projects.map(([,name])=>name));
+for(const [i,[slug,name,repo]] of projects.entries()){
   await page.locator('.project').nth(i).click();
   await page.waitForURL('**/'+slug+'/');
+  assert.equal(await page.locator('h1').textContent(),name);
+  assert.equal(await page.locator('.line-link').getAttribute('href'),'https://github.com/boldizsarnagy0518/'+repo);
+  assert.equal(await page.locator('.drawing svg').count(),1);
   await page.goBack();
   assert.equal(new URL(page.url()).hash,'#work');
   await page.locator('.project').nth(i).click();
@@ -189,9 +198,12 @@ for (const theme of themes) {
   await page.locator('nav a[href="/#background"]').click();
   await page.waitForURL('**/#background');
   await page.locator('.lifting a').click();
+  for(const [slug,name] of projects){
+    await page.waitForURL('**/'+slug+'/');
+    assert.equal(await page.locator('h1').textContent(),name);
+    await page.locator('.more a').last().click();
+  }
   await page.waitForURL('**/coaching/');
-  await page.locator('.more a').last().click();
-  await page.waitForURL('**/contentops/');
   await page.locator('footer a').click();
   await page.waitForURL('**/#top');
   await page.locator('.brand').click();
@@ -271,7 +283,7 @@ for(const route of routes){
   assert(await nojs.locator('h1').isVisible());
   if(route==='/') {
     assert(await nojs.locator('.print img').first().isVisible());
-    assert.equal(await nojs.locator('.project').count(),2);
+    assert.equal(await nojs.locator('.project').count(),projects.length);
     assert.equal(await nojs.locator('.answer:visible').count(),5);
     assert(await nojs.locator('.mail').isVisible());
   }

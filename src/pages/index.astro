@@ -40,13 +40,16 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
   </section>
   <section class="section" id="work">
     <h2>Selected work</h2>
+    <p class="project-note">AI coding agents wrote much of the code for these projects under my direction.</p>
     <div class="projects">
       {projects.map(p => <article>
         <a href={'/' + p.slug + '/'} class="project">
           <Drawing slug={p.slug} />
-          <div class="project-title"><h3>{p.name}</h3><span class="tag">{p.status}</span><Icon name="next" size={28}/></div>
+          <div>
+            <div class="project-title"><h3>{p.name}</h3><span class="tag">{p.status}</span><Icon name="next" size={28}/></div>
+            <p>{p.summary}</p>
+          </div>
         </a>
-        <p>{p.summary}</p>
       </article>)}
     </div>
   </section>
@@ -85,7 +88,7 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
     <div class="lifting" id="powerlifting">
       <div>
         <h3>Powerlifting</h3>
-        <p>One of the athletes I coached qualified for the European Championships. I built <a class="inline" href="/coaching/">Coaching</a> to help me adjust training plans.</p>
+        <p>One of the athletes I coached qualified for the European Championships. I built <a class="inline" href="/coaching/">SetPrism</a> to help me review a lifter’s training week.</p>
       </div>
       <dl aria-label="My competition lifts">
         {lifts.map(({name,weight}) => <div><dt>{name}</dt><dd>{weight}<span> kg</span></dd></div>)}

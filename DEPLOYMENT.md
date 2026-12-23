@@ -7,7 +7,7 @@ Approved on 12 December 2026. **Prepared for deployment. No production domain or
 - [ ] Choose a domain you control and a static host. Confirm costs and plan terms before enabling anything. Pick one primary hostname, either the apex or `www`. Use the same hostname everywhere.
 - [ ] Retain the approved release ZIP and checksums. If replacing an existing site, save its files, redirects and DNS records. Keep mail and verification records intact.
 - [ ] Confirm the public CV, email, LinkedIn destination, current role and planned spring 2027 exchange are still accurate on launch day. LinkedIn previously refused automated checks.
-- [ ] Decide whether to use the **source** or **offline** package. Both produce the same static files. Extract to an empty folder. Keep the archives, configuration files and review material outside the public directory.
+- [ ] Build from the current source for the three-project site. The archived V3.0.0 offline package predates the project updates. Keep the archives, configuration files and review material outside the public directory.
 
 ## 2. Configure the domain locally
 
@@ -69,14 +69,14 @@ node configure.mjs
 
 ### Expected result
 
-- [ ] The output contains 30 files. All CSS, interactive code, fonts, portraits, illustrations, social image and the CV are local. Only the **contents of `dist/`** belong at the public web root. Stop on any failed command. Never deploy leftovers from an earlier build.
-- [ ] The homepage and two projects have absolute canonicals, Open Graph URLs and an indexable response. The homepage contains schema.org Person data. The custom error page remains noindex. The generated `robots.txt` references the absolute sitemap with exactly three page URLs.
+- [ ] Check that the current build includes all three project directories. All CSS, interactive code, fonts, portraits, illustrations, social image and the CV are local. Only the **contents of `dist/`** belong at the public web root. Stop on any failed command. Never deploy leftovers from an earlier build.
+- [ ] The homepage and three projects have absolute canonicals, Open Graph URLs and an indexable response. The homepage contains schema.org Person data. The custom error page remains noindex. The generated `robots.txt` references the absolute sitemap with exactly four page URLs.
 - [ ] For separate review builds, run `npm run build` and `npm run check:preview` in the source package. The default configuration omits the sitemap, robots file and canonical links and emits `noindex, nofollow`, even if `PUBLIC_ORIGIN` is set. Keep preview URLs out of the production sitemap. [Google’s noindex guide](https://developers.google.com/search/docs/crawling-indexing/block-indexing) explains why crawlers need to be able to read that tag.
 
 ## 4. Configure hosting and DNS after launch approval
 
 - [ ] Use **static hosting**. For a build service, use the source package, Node 24, `npm ci --include=dev`, `npm run build:production` and publish directory `dist`. For manual hosting, upload the prepared contents of `dist/`. Never expose the project root.
-- [ ] Serve directory indexes for `/`, `/coaching/` and `/contentops/`. Redirect slashless project URLs to the trailing-slash paths. Route unknown paths internally to `/404.html` with HTTP status 404. Disable any catch-all rewrite to the homepage.
+- [ ] Serve directory indexes for `/`, `/coaching/`, `/contentops/` and `/weir/`. Redirect slashless project URLs to the trailing-slash paths. Route unknown paths internally to `/404.html` with HTTP status 404. Disable any catch-all rewrite to the homepage.
 - [ ] Serve HTML as UTF-8. Use the correct MIME types for CSS, WebP, SVG, WOFF2, PDF, XML and plain text. Cache fingerprinted `/_astro/` assets for one year with `immutable`. Revalidate HTML, crawler files, CV and stable image URLs on change. For the public CV, use the response header `X-Robots-Tag: noindex` if you want to keep it out of search results. The supplied Netlify profile does this. The CV is still publicly downloadable.
 - [ ] Add both the primary hostname and its alternate at the host. Record the exact verification and DNS values it provides. Create any required verification TXT record. For `www`, use the supplied CNAME target. At the apex, use the host’s supported ALIAS, ANAME, flattened record or A/AAAA values. Avoid conflicting records. Do not copy addresses from another project.
 - [ ] Confirm DNS resolution and valid HTTPS certificates for both names. Configure a permanent 301 or 308 redirect from HTTP and the alternate hostname to the canonical HTTPS origin. Preserve paths and query strings. Redirect any separate production-provider hostname to the primary when supported. Leave the existing review preview alone.
@@ -88,11 +88,11 @@ The source package includes [file-based configuration](https://docs.netlify.com/
 
 ## 5. Verify immediately after publishing
 
-- [ ] In a signed-out browser on desktop and phone, open each page directly. Check that the root and both projects return 200. Try a missing path and confirm the branded page returns 404. Check the alternate domain and plain HTTP redirects on a project path.
-- [ ] Check the theme switch and reload, portrait colour, service selector, email links, copy button, both project repositories, social profiles, CV contents, favicon and social preview.
-- [ ] Inspect response headers and page source. Confirm no `noindex` on the three production pages, no host-level indexing block and no leftover example or review hostnames. Verify `/robots.txt`, `/sitemap.xml`, the absolute canonical URLs, Person data and `/images/social.png`. Check [Schema.org Validator](https://validator.schema.org/) if desired.
+- [ ] In a signed-out browser on desktop and phone, open each page directly. Check that the root and all three projects return 200. Try a missing path and confirm the branded page returns 404. Check the alternate domain and plain HTTP redirects on a project path.
+- [ ] Check the theme switch and reload, portrait colour, service selector, email links, copy button, all three project repositories, social profiles, CV contents, favicon and social preview.
+- [ ] Inspect response headers and page source. Confirm no `noindex` on the four production pages, no host-level indexing block and no leftover example or review hostnames. Verify `/robots.txt`, `/sitemap.xml`, the absolute canonical URLs, Person data and `/images/social.png`. Check [Schema.org Validator](https://validator.schema.org/) if desired.
 - [ ] Run mobile and desktop Lighthouse on the final host. Verify the review URL still works and remains noindex. If using Search Console, verify the production property and submit `/sitemap.xml`.
 
 ## Rollback
 
-If routing, assets or metadata are wrong, restore the previous successful release or revert the hosting directory as one unit. If DNS was changed incorrectly, restore its saved values. For a first launch with no prior version, disable the new production publication until corrected. Recheck HTTPS, the three pages, error status and CV. Keep the original review address separate throughout.
+If routing, assets or metadata are wrong, restore the previous successful release or revert the hosting directory as one unit. If DNS was changed incorrectly, restore its saved values. For a first launch with no prior version, disable the new production publication until corrected. Recheck HTTPS, the four pages, error status and CV. Keep the original review address separate throughout.
