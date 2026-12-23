@@ -71,7 +71,7 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
       </div>
       <div class="education">
         <h3>Corvinus University of Budapest</h3>
-        <p>I'm studying for a BSc in Business Informatics and expect to graduate in June 2028. {site.exchange}</p>
+        <p>I’m studying for a BSc in Business Informatics and expect to graduate in June 2028. {site.exchange}</p>
       </div>
     </div>
     <section class="expertise" aria-labelledby="expertise-title">
@@ -90,9 +90,9 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
         <h3>Powerlifting</h3>
         <p>One of the athletes I coached qualified for the European Championships. I built <a class="inline" href="/coaching/">SetPrism</a> to help me review a lifter’s training week.</p>
       </div>
-      <dl aria-label="My competition lifts">
+      <dl aria-label="My best competition lifts">
         {lifts.map(({name,weight}) => <div><dt>{name}</dt><dd>{weight}<span> kg</span></dd></div>)}
-        <div><dt>Meet total</dt><dd>{total}<span> kg</span></dd></div>
+        <div><dt>Best lifts total</dt><dd>{total}<span> kg</span></dd></div>
       </dl>
     </div>
   </section>
