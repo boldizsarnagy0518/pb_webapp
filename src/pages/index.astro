@@ -40,7 +40,6 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
   </section>
   <section class="section" id="work">
     <h2>Selected work</h2>
-    <p class="project-note">AI coding agents wrote much of the code for these projects under my direction.</p>
     <div class="projects">
       {projects.map(p => <article>
         <a href={'/' + p.slug + '/'} class="project">

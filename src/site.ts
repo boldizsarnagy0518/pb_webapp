@@ -31,7 +31,7 @@ export const projects = [
     sections: [
       ['The English demo', 'The demo uses synthetic training logs from a sample CSV. I can trace a flagged session back to the set where the lifter’s rating of perceived exertion (RPE) differed from my target.'],
       ['The private Hungarian journal', 'I keep plans and results in a separate local journal behind a login. The demo has no access to those records.'],
-      ['How I built it', 'I drew on my coaching experience to decide what to flag. AI coding agents wrote much of the code under my direction.'],
+      ['How I built it', 'I drew on my coaching experience to decide what to flag.'],
     ],
     example: {
       label: 'Synthetic demo data', title: 'One squat set, two ratings',
@@ -50,7 +50,7 @@ export const projects = [
     sections: [
       ['Checking a claim', 'I keep sources beside my drafts so I can check the wording against the original evidence.'],
       ['The last edit', 'A revision or new feedback clears my approval. ContentOps checks it again when I copy the text. I publish the post myself.'],
-      ['How I built it', 'I defined the approval rules, and AI coding agents wrote much of the code. SQLite is the default database. PostgreSQL is optional.'],
+      ['How I built it', 'I defined the approval rules. SQLite is the default database. PostgreSQL is optional.'],
     ],
     example: {
       label: 'Sample text', title: 'One sentence, three drafts',
@@ -68,7 +68,7 @@ export const projects = [
     lead: 'I’m learning how stream processors handle readings that arrive out of order. How long should I wait before calculating the average?',
     sections: [
       ['Which clock counts?', 'Weir groups readings by the time the sensor recorded them. Once a window closes, late readings go into a separate file.'],
-      ['How I built it', 'I set the rules for this single-process stream processor. AI coding agents wrote the Rust code under my direction.'],
+      ['How I built it', 'I set the rules for this single-process stream processor.'],
       ['How I check it', 'I can compare Weir’s results with an independent Python implementation using the same synthetic readings.'],
     ],
     example: {
