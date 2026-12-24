@@ -1,0 +1,29 @@
+---
+// Match the tables along a shared isometric grid, pulling one exception out of line.
+const rows = [0, 24, 48, 72, 96, 120];
+const cells = [12, 45, 99];
+const lengths = [12, 30, 34];
+---
+<path d="M12 77 438 290M82 0 559 238M201 6 553 182M10 126 237 13M223 280 497 143M63 200 435 14" stroke-dasharray="5 6" opacity=".45"/>
+<g transform="matrix(1 .5 -1 .5 204 29)">
+  {rows.map(y => <path d={'M149 '+(y+12)+'h31m-6-5 6 5-6 5'} opacity=".65"/>)}
+  {[0,184].map((x,version) => <g transform={'translate('+x+' 0)'}>
+    {rows.map((y,i) => {
+      const exception = version === 1 && i === 4;
+      return <g transform={'translate(0 '+y+')'}>
+        {exception && <path d="M0 0H146V24H0Z" stroke-dasharray="4 4" opacity=".6"/>}
+        <g transform={exception ? 'translate(54 0)' : undefined} class:list={[exception && 'ink']}>
+          <path d="M0 24l6 6h146V6l-6-6H0Z" fill="var(--board)"/>
+          <path d="M0 0H146V24H0ZM146 24l6 6M34 0V24M87 0V24" fill="var(--board)"/>
+          {exception && <rect width="146" height="24" fill="currentColor" opacity=".22" stroke="none"/>}
+          {cells.map((start,j) => <path d={'M'+start+' 12h'+(lengths[j] - (j === 0 ? 0 : (i*7+j*3+version*5)%14))} stroke-width="2.6"/>)}
+        </g>
+      </g>;
+    })}
+  </g>)}
+</g>
+<path d="M148 102 106 40H36M350 210 244 264H58" stroke-width="1"/>
+<circle cx="148" cy="102" r="3" fill="currentColor"/>
+<circle cx="350" cy="210" r="3" fill="currentColor" class="ink"/>
+<text x="36" y="29">BY KEY</text>
+<text x="58" y="287" class="ink">UNEXPLAINED</text>

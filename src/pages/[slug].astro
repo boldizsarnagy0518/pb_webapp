@@ -17,9 +17,12 @@ const { project: p, next } = Astro.props;
     <div class="opening">
       <div>
         <span class="eyebrow">{p.status}</span>
-        <h1>{p.name}</h1>
+        <h1 class:list={{'long-name': p.slug === 'outage-ledger' || p.slug === 'third-attempts'}}>{p.name}</h1>
         <p>{p.lead}</p>
-        <a class="line-link" href={p.repo}>View on GitHub <Icon name="arrow" size={17}/></a>
+        <div class="project-links">
+          {'live' in p && <a class="line-link" href={p.live}>Explore the results <Icon name="arrow" size={17}/></a>}
+          <a class="line-link" href={p.repo}>View on GitHub <Icon name="arrow" size={17}/></a>
+        </div>
       </div>
       <Drawing slug={p.slug} />
     </div>
@@ -30,8 +33,9 @@ const { project: p, next } = Astro.props;
       <figure class="example">
         <figcaption class="eyebrow">Illustration · {p.example.label}</figcaption>
         <h2>{p.example.title}</h2>
+        {'intro' in p.example && <p>{p.example.intro}</p>}
         <ol>
-          {p.example.steps.map(([key,title,body]) => <li><span>{key}</span><div><strong>{title}</strong><p>{body}</p></div></li>)}
+          {p.example.steps.map(([key,title,body]) => <li><span>{key}</span><div><strong>{title}</strong>{body && <p>{body}</p>}</div></li>)}
         </ol>
       </figure>
     </div>

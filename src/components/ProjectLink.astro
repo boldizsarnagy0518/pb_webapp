@@ -1,0 +1,19 @@
+---
+import type { projects } from '../site';
+import Drawing from './Drawing.astro';
+import Icon from './Icon.astro';
+
+interface Props { project: typeof projects[number] }
+const { project } = Astro.props;
+---
+<article>
+  <a href={'/' + project.slug + '/'} class="project">
+    <Drawing slug={project.slug} />
+    <div class="project-title">
+      <h3>{project.name}</h3>
+      <span class="tag">{project.status}</span>
+      <Icon name="next" size={28}/>
+    </div>
+    <p>{project.summary}</p>
+  </a>
+</article>

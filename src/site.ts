@@ -24,14 +24,73 @@ export const expertise = [
 
 export const projects = [
   {
+    slug: 'third-attempts', name: 'Third Attempts', status: 'Data pipeline',
+    repo: site.github + '/powerlifting-data-platform',
+    live: 'https://boldizsarnagy0518.github.io/powerlifting-data-platform/',
+    summary: 'A weekly look at how often third attempts succeed in powerlifting, grouped by the weight added after the second attempt.',
+    lead: 'As a coach, I want to know how the second lift felt. The results tell me whether the lifter made it, but a slow grind and an easy lift look identical on paper.',
+    sections: [
+      ['Reading the numbers', 'Lifters choose how much weight to add after they feel the second lift. The success rates describe those choices and outcomes. They can’t tell us whether a different jump would have changed the result.'],
+      ['The weekly update', 'A Python pipeline checks each weekly release of public OpenPowerlifting results. DuckDB and dbt group attempts by lift, sex, weight class and equipment. I reviewed the lifting rules behind those counts.'],
+      ['When the numbers look wrong', 'Polars recalculates the results independently. A final check compares the page with the underlying tables. If any check fails, publication stops, the last good page stays online and the workflow opens an issue.'],
+    ],
+    example: {
+      label: '19 December 2026', title: 'Third-attempt success rates',
+      intro: 'Across all groups, I looked at lifters who made their second attempt and added more than 5 kg but no more than 7.5 kg for their third.',
+      steps: [
+        ['69.3%', 'Squat'],
+        ['48.7%', 'Bench press'],
+        ['66.5%', 'Deadlift'],
+      ],
+    },
+  },
+  {
+    slug: 'outage-ledger', name: 'outage-ledger', status: 'Learning project',
+    repo: site.github + '/outage-ledger',
+    summary: 'British power plants revise their outage notices. I wanted to see what the market knew at a given moment and what changed later.',
+    lead: 'If a power plant revises an outage notice tomorrow, what would I have seen today? Keeping only the latest version would erase the answer.',
+    sections: [
+      ['Two clocks for one outage', 'I keep every available revision of each British power plant outage notice from Elexon. The outage has a start and end time. The publication time tells me when the market could first see that version.'],
+      ['Why Spark?', 'DuckDB would be enough for this volume of data. I chose Spark to learn it, with Delta for the tables and Dagster to run the pipeline.'],
+      ['A gap in the record', 'I can compare the notice with the unit’s metered output. Elexon supplies the latest settlement run, so I usually can’t say when that output figure first became public.'],
+    ],
+    example: {
+      label: 'Unit T_ROCK-1', title: '18 October 2026 at 22:00 UTC',
+      steps: [
+        ['As of', 'Reconstruct the notice', 'Use only revisions published by the cutoff.'],
+        ['Later', 'Show what changed', 'The hindsight view shows any revisions that arrived afterwards.'],
+        ['Test', 'Remove the later records', 'Run the same query again. The answer at the cutoff must stay exactly the same.'],
+      ],
+    },
+  },
+  {
+    slug: 'residiff', name: 'residiff', status: 'Learning project',
+    repo: site.github + '/residiff',
+    summary: 'A Rust tool that compares versions of a table, looks for patterns in the changes and shows the unexplained rows first.',
+    lead: 'When timestamps shift across a whole column, I want to see which entries stayed put. Those exceptions can tell me where my explanation falls short.',
+    sections: [
+      ['Matching the rows', 'residiff is a Rust tool that matches two versions of a CSV or Parquet table by key. It checks for systematic changes such as shifted times, rounded numbers and renamed codes.'],
+      ['Exceptions first', 'I chose to put the rows that no rule explains at the top of the report. For each pattern, residiff also shows examples that fit and evidence against it.'],
+      ['Where it falls short', 'The rules work well on generated tests. On real airport and railway data they explain far fewer changes. In the station data, residiff even missed a time zone rename.'],
+    ],
+    example: {
+      label: 'Generated orders', title: 'A possible clock change',
+      steps: [
+        ['Match', 'Compare order times', 'The creation times move forward by an hour during European summer time.'],
+        ['Check', 'Look for exceptions', 'Some timestamps stay the same even though the rule predicts a shift.'],
+        ['Limit', 'Consider another explanation', 'For shipping times, the sample covers only summer. A year-round shift would fit just as well.'],
+      ],
+    },
+  },
+  {
     slug: 'coaching', name: 'SetPrism', status: 'Prototype',
     repo: site.github + '/coaching',
-    summary: 'SetPrism helps me review a lifter’s week. I can see where a set felt harder than planned and check the original training log.',
+    summary: 'I designed SetPrism to flag sets that felt harder or easier than planned.',
     lead: 'A lifter can hit every rep and still have a much harder week than I planned. That’s what I look for when I review their log.',
     sections: [
       ['The English demo', 'The demo uses synthetic training logs from a sample CSV. I can trace a flagged session back to the set where the lifter’s rating of perceived exertion (RPE) differed from my target.'],
       ['The private Hungarian journal', 'I keep plans and results in a separate local journal behind a login. The demo has no access to those records.'],
-      ['How I built it', 'I drew on my coaching experience to decide what to flag.'],
+      ['What I flag', 'I set the threshold at one RPE point in either direction. A set that felt much easier than planned is worth a look too.'],
     ],
     example: {
       label: 'Synthetic demo data', title: 'One squat set, two ratings',
@@ -43,32 +102,32 @@ export const projects = [
     },
   },
   {
-    slug: 'contentops', name: 'ContentOps', status: 'Personal tool',
+    slug: 'contentops', name: 'ContentOps', status: 'Prototype',
     repo: site.github + '/LinkedIn-Content-Creator',
-    summary: 'I keep my LinkedIn drafts, sources and feedback together. If I edit an approved draft, I need to review the new version.',
-    lead: 'One small edit can change what I’m claiming in a LinkedIn post. I want to know exactly which words I approved.',
+    summary: 'An edit to an approved LinkedIn draft sends it back for review, even if only a word changed.',
+    lead: 'A small edit can change a claim. I wanted to see how a writing tool could catch that change between review and publication.',
     sections: [
-      ['Checking a claim', 'I keep sources beside my drafts so I can check the wording against the original evidence.'],
-      ['The last edit', 'A revision or new feedback clears my approval. ContentOps checks it again when I copy the text. I publish the post myself.'],
-      ['How I built it', 'I defined the approval rules. SQLite is the default database. PostgreSQL is optional.'],
+      ['Checking a claim', 'ContentOps puts the source notes beside each version of a LinkedIn draft so the author can compare the wording with the evidence.'],
+      ['What approval covers', 'I tied approval to the exact text. An edit or new feedback clears it. The prototype checks again when the author copies the approved version.'],
+      ['Local review', 'Approval requires a local code. Publishing is manual. SQLite is the default database and PostgreSQL is optional.'],
     ],
     example: {
       label: 'Sample text', title: 'One sentence, three drafts',
       steps: [
         ['V.01', 'An assumption', '“Liam missed Friday’s session.” His fictional training log only shows a blank entry.'],
-        ['V.02', 'What I can verify', '“Liam’s Friday entry is blank.” I approve this version.'],
-        ['V.03', 'One last edit', 'I add “I’ll ask Liam how Friday went.” The draft needs my approval again.'],
+        ['V.02', 'What the log shows', '“Liam’s Friday entry is blank.” The author approves this version.'],
+        ['V.03', 'One last edit', 'Adding “I’ll ask Liam how Friday went” sends the draft back for review.'],
       ],
     },
   },
   {
     slug: 'weir', name: 'Weir', status: 'Learning project',
     repo: site.github + '/weir-stream-engine',
-    summary: 'Weir is a single-process stream processor written in Rust. I’m using it to learn how to handle sensor readings that arrive out of order.',
+    summary: 'A Rust stream processor for sensor readings that arrive out of order.',
     lead: 'I’m learning how stream processors handle readings that arrive out of order. How long should I wait before calculating the average?',
     sections: [
-      ['Which clock counts?', 'Weir groups readings by the time the sensor recorded them. Once a window closes, late readings go into a separate file.'],
-      ['How I built it', 'I set the rules for this single-process stream processor.'],
+      ['Which clock counts?', 'Weir runs in a single Rust process. It groups readings by the time the sensor recorded them. Once a window closes, late readings go into a separate file.'],
+      ['Accounting for every reading', 'I decided that every input line should be accounted for. Weir records duplicates and gives a reason for each rejected reading.'],
       ['How I check it', 'I can compare Weir’s results with an independent Python implementation using the same synthetic readings.'],
     ],
     example: {

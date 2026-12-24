@@ -1,10 +1,16 @@
 ---
 import type { projects } from '../site';
+import Barbell from './Barbell.astro';
+import Outage from './Outage.astro';
+import TableDiff from './TableDiff.astro';
 interface Props { slug: typeof projects[number]['slug'] }
 const { slug } = Astro.props;
 ---
 <div class="drawing" aria-hidden="true">
   <svg viewBox="0 0 560 300" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+    {slug === 'third-attempts' && <Barbell />}
+    {slug === 'outage-ledger' && <Outage />}
+    {slug === 'residiff' && <TableDiff />}
     {slug === 'coaching' && <>
       <g transform="translate(280 150) rotate(-23)">
         <path stroke-dasharray="6 5" d="M-320 0H320M-154-95H140M-154 95H140" opacity=".45"/>
@@ -26,9 +32,11 @@ const { slug } = Astro.props;
           </g>)}
         <path d="M-31 0H47m-10 -7 10 7-10 7" class="ink" stroke-width="2"/>
       </g>
-      <path d="M152 147 104 73H43M386 153l65 76h65" stroke-width="1"/>
-      <circle cx="152" cy="147" r="3" fill="currentColor"/><circle cx="386" cy="153" r="3" class="ink" fill="currentColor"/>
-      <text x="43" y="61">TARGET 7.5</text><text x="516" y="250" text-anchor="end" class="ink">LOGGED 9</text>
+      <g class="annotations">
+        <path d="M152 147 104 73H43M386 153l65 76h65" stroke-width="1"/>
+        <circle cx="152" cy="147" r="3" fill="currentColor"/><circle cx="386" cy="153" r="3" class="ink" fill="currentColor"/>
+        <text x="43" y="61">TARGET 7.5</text><text x="516" y="250" text-anchor="end" class="ink">LOGGED 9</text>
+      </g>
     </>}
     {slug === 'contentops' && <>
       <path d="M25 218 448 6M112 295 535 83M66 74 480 281M95 155 360 288M130 94v112M440 94v112" stroke-dasharray="5 6" opacity=".45"/>
@@ -39,9 +47,11 @@ const { slug } = Astro.props;
         <path d="M-100-30H90M-100-16H68M-100-2H85M-100 12H38M-100 40H10M-100 54H-35" stroke-width="2.5"/>
         {n===0 && <g stroke-width="3"><circle cx="72" cy="48" r="24"/><path d="M60 47l8 9 17-17" stroke-width="4"/></g>}
       </g>)}
-      <path d="M145 84 108 47H43M382 231h135" />
-      <circle cx="145" cy="84" r="3" fill="currentColor" class="ink"/><circle cx="382" cy="231" r="3" fill="currentColor"/>
-      <text x="43" y="35" class="ink">V.03</text><text x="516" y="252" text-anchor="end">V.01</text>
+      <g class="annotations">
+        <path d="M145 84 108 47H43M382 231h135" />
+        <circle cx="145" cy="84" r="3" fill="currentColor" class="ink"/><circle cx="382" cy="231" r="3" fill="currentColor"/>
+        <text x="43" y="35" class="ink">V.03</text><text x="516" y="252" text-anchor="end">V.01</text>
+      </g>
     </>}
     {slug === 'weir' && <>
       <path d="M22 209 423 8M86 287 535 63M116 33 530 240M184 99v145M384 29v250" stroke-dasharray="5 6" opacity=".45"/>
@@ -58,9 +68,11 @@ const { slug } = Astro.props;
         <ellipse rx="21" ry="10.5" />
         <path d="M0-7V0L12 3" stroke-width="2"/>
       </g>
-      <path d="M159 162 122 70H43M384 227 420 252H517"/>
-      <circle cx="159" cy="162" r="3" fill="currentColor"/><circle cx="384" cy="227" r="3" fill="currentColor" class="ink"/>
-      <text x="43" y="58">STREAM</text><text x="516" y="274" text-anchor="end" class="ink">LATE</text>
+      <g class="annotations">
+        <path d="M159 162 122 70H43M384 227 420 252H517"/>
+        <circle cx="159" cy="162" r="3" fill="currentColor"/><circle cx="384" cy="227" r="3" fill="currentColor" class="ink"/>
+        <text x="43" y="58">STREAM</text><text x="516" y="274" text-anchor="end" class="ink">LATE</text>
+      </g>
     </>}
   </svg>
 </div>

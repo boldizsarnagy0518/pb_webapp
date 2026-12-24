@@ -176,7 +176,6 @@
 }
 @media(min-width:701px) and (max-width:900px) {
   .home header nav {gap:2.5vw}
-  .home header .cv {margin-left:2.5vw}
   .identity h1 {font-size:6.25vw}
   .hello p {font-size:1rem}
   .portrait {aspect-ratio:.73}
@@ -221,16 +220,8 @@
   .expertise dt {margin-bottom:3px}
 }
 @media (max-width:480px) {
-  .home header nav {gap:clamp(9px,calc(10vw - 27px),14px)}
-  .home header .theme {margin-left:3vw}
-  .home .brand svg {width:40px}
-}
-@media(max-width:379px) {
-  .home header {font-size:12px}
-}
-@media(max-width:349px) {
-  .home header {flex-wrap:wrap;height:auto;padding:10px 0 4px;font-size:14px}
-  .home header nav {order:1;width:100%;justify-content:space-between}
+  .home header {flex-wrap:wrap;height:auto;padding:10px 0 4px;font-size:clamp(13px,3.8vw,14px)}
+  .home header nav {order:1;width:100%;gap:8px;justify-content:space-between}
 }
 @media(max-width:375px) {
   .connections,.closing .connections {gap:0 14px;font-size:.875rem}

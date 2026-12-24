@@ -3,7 +3,7 @@ import { site, projects, expertise } from '../site';
 import Page from '../components/Page.astro';
 import Portrait from '../components/Portrait.astro';
 import Icon from '../components/Icon.astro';
-import Drawing from '../components/Drawing.astro';
+import ProjectLink from '../components/ProjectLink.astro';
 import Services from '../components/Services.astro';
 import Runtime from '../components/Runtime.astro';
 import '../styles/home.css';
@@ -28,7 +28,7 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
       <p>I build data platforms, backend services and AI tools. I’m particularly interested in automating routine work, from data checks to weekly reports.</p>
       <p>Outside work, I compete in <a class="inline" href="#powerlifting">powerlifting</a> and coach strength athletes.</p>
       <div class="connections">
-        <a class="write" href={'mailto:' + site.email + '?subject=Project%20enquiry'}>
+        <a class="write" href={'mailto:' + site.email}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/>
           </svg>
@@ -41,15 +41,10 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
   <section class="section" id="work">
     <h2>Selected work</h2>
     <div class="projects">
-      {projects.map(p => <article>
-        <a href={'/' + p.slug + '/'} class="project">
-          <Drawing slug={p.slug} />
-          <div>
-            <div class="project-title"><h3>{p.name}</h3><span class="tag">{p.status}</span><Icon name="next" size={28}/></div>
-            <p>{p.summary}</p>
-          </div>
-        </a>
-      </article>)}
+      {projects.slice(0, 3).map(project => <ProjectLink project={project} />)}
+      <div class="compact-projects">
+        {projects.slice(3).map(project => <ProjectLink project={project} />)}
+      </div>
     </div>
   </section>
   <Services />
@@ -87,7 +82,7 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
     <div class="lifting" id="powerlifting">
       <div>
         <h3>Powerlifting</h3>
-        <p>One of the athletes I coached qualified for the European Championships. I built <a class="inline" href="/coaching/">SetPrism</a> to help me review a lifter’s training week.</p>
+        <p>One of the athletes I coached qualified for the European Championships. I designed <a class="inline" href="/coaching/">SetPrism</a> around the way I review a lifter’s training week.</p>
       </div>
       <dl aria-label="My best competition lifts">
         {lifts.map(({name,weight}) => <div><dt>{name}</dt><dd>{weight}<span> kg</span></dd></div>)}
@@ -98,7 +93,7 @@ const total = lifts.reduce((sum, lift) => sum + lift.weight, 0);
   <section class="section" id="contact">
     <h2>Contact</h2>
     <div class="closing">
-      <p>I’m open to freelance projects, collaborations and engineering roles.</p>
+      <p>Feel free to write to me about data engineering or powerlifting.</p>
       <div>
         <div class="contact-row">
           <a class="mail" href={'mailto:' + site.email}>{site.email}</a>

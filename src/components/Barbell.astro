@@ -1,0 +1,56 @@
+---
+// Draw from the far sleeve to the near sleeve along the same tilted axis.
+const plates = [
+  { x: 193, added: true }, { x: 149 }, { x: 136 }, { x: 123 },
+  { x: -123 }, { x: -136 }, { x: -149 }, { x: -193, added: true },
+];
+---
+<g transform="translate(280 150) rotate(-22)">
+  <path d="M-330 0H330M-243-74H204M-197 74H242M-193-118V110M193-110V118" stroke-dasharray="6 6" opacity=".45"/>
+  <g fill="var(--board)">
+    <path d="M110-10H225a5 10 0 0 1 0 20H110Z"/>
+    <path d="M-110-6H110V6H-110Z"/>
+    {[-1,1].map(side => <g transform={'scale('+side+' 1)'}>
+      <path d="M103-16h10a8 16 0 0 1 0 32h-10Z"/>
+      <ellipse cx="103" rx="8" ry="16"/>
+      <path d="M22-6h73v12H22Z"/>
+      <path d="M26-3h66M26 3h66M54-6a3 6 0 0 1 0 12M58-6a3 6 0 0 1 0 12" opacity=".6"/>
+      {Array.from({length:11},(_,i) => <path d={'M'+(24+i*6)+' 5l5-10'} opacity=".55"/>)}
+    </g>)}
+  </g>
+  {plates.map(({x,added}) =>
+    <g transform={'translate('+x+' 0)'} class:list={[added && 'ink']} fill="var(--board)">
+      {added ? <>
+        <path d="M0-43H7a21 43 0 0 1 0 86H0Z"/>
+        <ellipse rx="21" ry="43"/>
+        <ellipse rx="17.5" ry="36"/>
+        <ellipse rx="10" ry="20"/>
+        <ellipse rx="5" ry="10"/>
+      </> : <>
+        <path d="M0-74h12a36 74 0 0 1 0 148H0Z"/>
+        <path d="M6-74a36 74 0 0 1 0 148" opacity=".5" fill="none"/>
+        <ellipse rx="36" ry="74"/>
+        <ellipse rx="32.5" ry="67"/>
+        <ellipse rx="28" ry="58" opacity=".6"/>
+        <ellipse rx="15" ry="31"/>
+        <ellipse rx="10" ry="20"/>
+        <ellipse rx="5" ry="10"/>
+      </>}
+    </g>
+  )}
+  <g fill="var(--board)">
+    <path d="M-229-10h36a5 10 0 0 1 0 20h-36Z"/>
+    <ellipse cx="-229" rx="5" ry="10"/>
+    <ellipse cx="-229" rx="3" ry="6"/>
+    <path d="M-222-10a5 10 0 0 1 0 20M-217-10a5 10 0 0 1 0 20"/>
+    <path d="M-193-10h44a5 10 0 0 1 0 20h-44a5 10 0 0 0 0-20Z"/>
+    <path d="M-194-5h47M-194 5h47" opacity=".45"/>
+    <path d="M103-10h20a5 10 0 0 1 0 20h-20a5 10 0 0 0 0-20Z"/>
+    <path d="M95-6h8a3 6 0 0 1 0 12h-8" />
+  </g>
+</g>
+<path d="M138 169 105 85H36M473 105 488 211H523" stroke-width="1"/>
+<circle cx="138" cy="169" r="3" fill="currentColor"/>
+<circle cx="473" cy="105" r="3" class="ink" fill="currentColor"/>
+<text x="36" y="73">SECOND LIFT</text>
+<text x="523" y="235" text-anchor="end" class="ink">ADDED LOAD</text>

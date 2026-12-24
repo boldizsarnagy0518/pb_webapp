@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { productionOrigin } from './domain.mjs';
+import { routes } from './project-routes.mjs';
 
 const [mode, root = 'dist'] = process.argv.slice(2);
 assert(['preview','production'].includes(mode), 'Use preview or production');
 const production = mode === 'production';
 const origin = production ? productionOrigin() : null;
-const routes = ['/', '/coaching/', '/contentops/', '/weir/'];
 const read = file => readFileSync(join(root,file),'utf8');
 const titles = new Set(), descriptions = new Set();
 const pages = new Map();
@@ -29,6 +29,13 @@ for (const path of [...routes, '/404.html']) {
   assert.equal(meta('twitter:card'),'summary_large_image');
   assert(html.includes('rel="icon" href="/favicon.svg"'));
   assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
+  const downloads = html.match(/<a\b[^>]*\bdownload\b[^>]*>/gi) || [];
+  assert.equal(downloads.length,path==='/' ? 1 : 0,path);
+  assert.equal((html.match(/href="\/Boldizsar-Nagy-CV\.pdf"/g)||[]).length,downloads.length,path);
+  if (path === '/') {
+    assert(html.slice(html.indexOf('id="contact"')).includes(downloads[0]));
+    assert.deepEqual(html.match(/mailto:[^"]+/g),Array(2).fill('mailto:boldi.nagy0518@gmail.com'));
+  }
   if (production) {
     assert.equal(meta('og:image'),origin+'/images/social.png');
     assert(!html.includes('@@ORIGIN@@'));
@@ -71,6 +78,7 @@ const image = readFileSync(join(root,'images/social.png'));
 assert.equal(image.readUInt32BE(16),1200);
 assert.equal(image.readUInt32BE(20),630);
 assert(read('Boldizsar-Nagy-CV.pdf').startsWith('%PDF-'));
+assert(readFileSync(join(root,'Boldizsar-Nagy-CV.pdf')).equals(readFileSync('public/Boldizsar-Nagy-CV.pdf')));
 for (const file of readdirSync(root,{recursive:true})) {
   assert(!/(^|[\\/])\.|\.map$|\.tar$|\.zip$|\.md$/i.test(file),'Unexpected public file '+file);
 }

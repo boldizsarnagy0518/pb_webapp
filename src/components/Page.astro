@@ -59,12 +59,11 @@ const person = {
       </svg>
     </a>
     <nav aria-label="Main">
-      <a href="/#work">Work</a>
-      {home && <a class="services-link" href="/#services">Services</a>}
+      <a href="/#work">Projects</a>
+      {home && <a class="services-link" href="/#services">What I build</a>}
       <a href="/#background">Background</a>
       <a href="/#contact">Contact</a>
     </nav>
-    <a class="cv" href={site.cv} download>Download CV <Icon name="download" size={16}/></a>
     <button class="theme" hidden aria-label="Switch to light theme"><Icon name="sun" size={20}/><Icon name="moon" size={20}/></button>
   </header>
   <main id="main" class="wrap" tabindex="-1"><slot /></main>

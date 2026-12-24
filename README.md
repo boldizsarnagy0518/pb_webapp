@@ -1,6 +1,6 @@
 # Boldizsár Nagy · V3.0.0
 
-Approved design, 12 December 2026. A static Astro site with local fonts, images, illustrations and CV. The homepage, three project pages and error page work on any root-level HTTPS static host with directory indexes and custom error handling.
+Approved design, 12 December 2026. A static Astro site with local fonts, images, illustrations and CV. The homepage, six project pages and error page work on any root-level HTTPS static host with directory indexes and custom error handling.
 
 **[Production checklist and domain setup](DEPLOYMENT.md)**
 
@@ -32,7 +32,7 @@ The first command builds and validates `dist/`. The second starts a temporary lo
 
 ## Source and assets
 
-- `src/site.ts` holds the identity, contact, experience details, technology groups and case copy. The homepage is in `src/pages/index.astro`. The three project pages use `src/pages/[slug].astro`.
+- `src/site.ts` holds the identity, contact, experience details, technology groups and case copy. The homepage is in `src/pages/index.astro`. The six project pages use `src/pages/[slug].astro`.
 - `src/components/Page.astro` sets metadata, Person data and shared controls. `src/pages/robots.txt.ts` and `src/pages/sitemap.xml.ts` emit production crawler files. `astro.production.config.mjs` validates the production origin through `scripts/domain.mjs`.
 - The approved design uses the existing components and styles in `src/components/` and `src/styles/`. All ten WebP portrait files, the 1200 × 630 social image, favicon, CV and font licences are in `public/`. The build needs neither original JPEGs nor a personal Downloads folder.
 - Newsreader, Manrope and IBM Plex Mono are self-hosted. The Newsreader display subset includes the characters used in this design. Preserve the font licences when moving the site.

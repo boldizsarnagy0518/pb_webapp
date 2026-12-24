@@ -50,8 +50,7 @@ header,footer,nav {display:flex;align-items:center}
 header {height:98px;border-bottom:1px solid var(--line);font-size:15px;font-weight:650;letter-spacing:-.018em}
 .brand {margin-right:auto;min-height:44px}
 nav {gap:clamp(24px,3vw,48px)}
-nav a, .cv, .line-link, .return, .more a,footer a {min-height:44px}
-.cv {margin-left:clamp(24px,3vw,48px)}
+nav a, .line-link, .return, .more a,footer a {min-height:44px}
 .theme,.copy {width:44px;height:44px;justify-content:center;border:1px solid var(--line);border-radius:50%;flex:none}
 .theme {margin-left:32px}
 /* Keep the links still while the theme control is waiting for its script. */
@@ -68,7 +67,8 @@ footer .down {transform:rotate(180deg)}
 h1 {font-weight:750}
 .primary {color:#121313;background:var(--button);font-weight:750;padding:15px 22px;gap:20px;border-radius:5px}
 .primary:hover {background:#ff906a;color:#111}
-.line-link {border-bottom:1px solid var(--accent);margin-top:22px;font-weight:700}
+.project-links {display:flex;gap:8px 26px;flex-wrap:wrap;margin-top:22px}
+.line-link {border-bottom:1px solid var(--accent);font-weight:700}
 
 /* Work */
 .section {border-top:1px solid var(--line);padding:clamp(40px,3.8vw,56px) 0 var(--space)}
@@ -78,31 +78,40 @@ h1 {font-weight:750}
   --gutter:clamp(28px,3vw,48px);
   display:grid;grid-template-columns:var(--columns);gap:var(--gutter)
 }
-.project {display:block}
-.project-note {margin:-.85rem 0 clamp(24px,2.4vw,36px);color:var(--muted)}
-/* An unpaired case uses the same two columns for its drawing and text. */
-@media (min-width:701px) {
-  .projects article:last-child:nth-child(odd) {grid-column:1/-1}
-  .projects article:last-child:nth-child(odd) .project {
-    display:grid;grid-template-columns:var(--columns);gap:var(--gutter);align-items:center
-  }
-  .projects article:last-child:nth-child(odd) .project-title {margin-top:0}
-}
+.project {display:block;container-type:inline-size}
 .drawing {border-radius:4px;background:radial-gradient(var(--dots) .85px,transparent 1px) center / 16px 16px,var(--board);color:var(--wire);overflow:hidden}
 .drawing text {stroke:none;fill:currentColor;font:14px var(--mono);letter-spacing:.07em}
 .drawing svg {width:100%;padding-block:3.25%}
-.project-title {display:flex;align-items:center;gap:16px;margin:26px 0 14px}
-.project-title h3 {font-size:clamp(26px,2.4vw,36px);font-weight:650}
+.project-title {display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:26px 0 14px;position:relative;padding-right:34px;font-size:clamp(26px,2.4vw,36px)}
+.project-title h3 {font-size:inherit;font-weight:650}
 .tag {font-size:11px;letter-spacing:.06em;color:var(--muted);border-left:1px solid var(--line);padding-left:16px}
-.project-title .next {margin-left:auto;transition:transform .2s}
+.project-title .next {position:absolute;right:0;top:calc(.55em - 14px);transition:transform .2s}
 .project:hover .next {transform:translateX(4px)}
 .projects p,.story p {font-size:clamp(16px,1.23vw,18px);line-height:1.65;letter-spacing:-.01em}
 .projects p {max-width:54ch}
+.compact-projects {display:grid;grid-auto-rows:1fr}
+.compact-projects article+article {border-top:1px solid var(--line)}
+.compact-projects .project {
+  display:grid;grid-template-columns:30% 1fr;align-content:center;
+  column-gap:clamp(14px,1.6vw,24px);row-gap:10px;height:100%;padding-block:14px
+}
+.compact-projects .drawing {align-self:center;grid-row:span 2}
+.compact-projects .project-title {margin:0;font-size:clamp(22px,1.7vw,26px)}
+.compact-projects p {font-size:1rem;line-height:1.55}
+.compact-projects .annotations {display:none}
+.compact-projects .drawing svg {padding-block:10%;stroke-width:1.9}
+@media (max-width:900px) {
+  .compact-projects .project {grid-template-columns:35% 1fr}
+  .compact-projects .drawing {grid-row:auto}
+  .compact-projects p {grid-column:1/-1}
+  .compact-projects .project-title {align-self:center}
+}
 
 /* Case studies */
 .return {margin-block:36px;font-size:15px;color:var(--muted)}
 .opening {align-items:center;padding:18px 0 var(--space)}
 .case h1,.missing h1 {font-size:clamp(54px,7vw,104px);margin:14px 0 24px -.045em;letter-spacing:-.055em;text-wrap:balance}
+.case .long-name {font-size:min(6vw,86px)}
 .opening p {font-size:clamp(18px,1.55vw,23px);line-height:1.55;max-width:44ch;letter-spacing:-.025em}
 .story {border-top:1px solid var(--line);align-items:start;padding-block:var(--space);gap:8%}
 .story h2 {font-size:clamp(25px,2.05vw,30px);margin-bottom:16px;line-height:1.2}
@@ -114,6 +123,7 @@ h1 {font-weight:750}
 .example li:last-child {padding-bottom:0}
 .example li>span {min-width:76px;color:var(--accent);margin-top:4px}
 .example p {font-size:16px;margin-top:5px}
+.example>p {margin-bottom:20px}
 .more {width:100%;justify-content:space-between;border-top:1px solid var(--line);padding:36px 0;font-weight:650}
 .missing {padding:14vh 0;min-height:72vh}
 .missing h1 {max-width:10em;margin-bottom:42px}
@@ -137,16 +147,19 @@ h1 {font-weight:750}
   .projects,.story,.opening {grid-template-columns:1fr;gap:42px}
   .brand svg {width:46px}
   header {height:74px;font-size:13px}
-  header .cv {display:none}
   nav {gap:clamp(12px,4vw,24px)}
   .theme {width:38px;height:38px;margin-left:4vw}
   .theme svg {width:17px}
   .section>h2 {gap:14px}
   .project-title {margin:20px 0 12px}
+  .compact-projects article:first-child .project {padding-top:0}
+  .compact-projects article:last-child .project {padding-bottom:0}
+  .compact-projects .project {grid-template-columns:38% 1fr;row-gap:16px;padding-block:20px}
   .drawing text {font-size:17px}
   footer {font-size:13px;padding:18px 0}
   .return {margin:20px 0}
   .case h1 {font-size:14.5vw}
+  .case .long-name {font-size:12vw}
   .opening {padding-bottom:42px}
   .story {padding:42px 0}
   .example {padding:24px}
@@ -163,6 +176,14 @@ h1 {font-weight:750}
   .brand svg {width:40px}
   header {font-size:12px}
   .theme {margin-left:10px;width:36px;height:36px}
+}
+@container (max-width:340px) {
+  .project-title {flex-direction:column;align-items:flex-start;gap:8px}
+  .tag {border:0;padding:0}
+}
+@container (max-width:465px) {
+  .compact-projects .project-title {flex-direction:column;align-items:flex-start;gap:8px}
+  .compact-projects .tag {border:0;padding:0}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important}

@@ -1,0 +1,46 @@
+---
+// Horizontal sections of a cooling tower, from the lip down to the intake.
+const rings = [[0,41],[15,39],[31,38],[48,39],[68,43],[91,51],[113,62]];
+const ribs = Array.from({length:13},(_,i) => {
+  const a = i * Math.PI / 12;
+  return rings.map(([y,r]) => [Math.cos(a)*r, y+Math.sin(a)*r*.35].join(',')).join(' ');
+});
+---
+<path d="M6 191 369 9M91 288 531 68M29 111 389 291M175 49 546 234M173 13V274M336 62V285" stroke-dasharray="5 6" opacity=".45"/>
+<g fill="var(--board)">
+  <path d="M43 180 173 115 303 180V190L173 255 43 190Z"/>
+  <path d="M43 180 173 245 303 180M173 245v10M60 180l113-56 113 56-113 56Z"/>
+  <g transform="translate(173 47)">
+    <path d="M-70 124v8a70 24 0 0 0 140 0v-8"/>
+    <ellipse cy="124" rx="70" ry="24"/>
+    <ellipse cy="124" rx="64" ry="21"/>
+    {Array.from({length:14},(_,i) => {
+      const a=i*Math.PI/14, b=(i+1)*Math.PI/14;
+      return <path d={'M'+62*Math.cos(a)+' '+(113+21*Math.sin(a))+'L'+64*Math.cos(b)+' '+(124+21*Math.sin(b))+'L'+62*Math.cos(b)+' '+(113+21*Math.sin(b))} fill="none"/>;
+    })}
+    <path d="M-41 0Q-30 58-62 113a62 21.7 0 0 0 124 0Q30 58 41 0Z"/>
+    <g fill="none" stroke-width=".95">
+      {ribs.map(points => <polyline points={points} opacity=".68"/>)}
+      {rings.slice(1).map(([y,r]) => <path d={'M-'+r+' '+y+'a'+r+' '+r*.35+' 0 0 0 '+2*r+' 0'} opacity=".72"/>)}
+    </g>
+    <path d="M-42-4v5a42 14.7 0 0 0 84 0v-5"/>
+    <ellipse cy="-4" rx="42" ry="14.7"/>
+    <ellipse cy="-4" rx="36" ry="11.5"/>
+    <path d="M-32 1q32-14 64 0" fill="none" opacity=".65"/>
+  </g>
+</g>
+<g transform="matrix(1 -.5 1 .5 237 225)">
+  {[0,34,68].map((y,i) => <g transform={'translate(0 '+y+')'}>
+    <path d="M0 0H208M0 16H208M0-4V20M208-4V20" opacity=".48"/>
+    <g transform={'translate('+[14,38,64][i]+' 0)'} class:list={[i===1 && 'ink']}>
+      <rect width={i===0?94:126} height="16" stroke-width="1.8" fill="var(--board)"/>
+        <rect width={i === 0 ? 94 : 126} height="16" stroke="none" fill="currentColor" opacity={i === 1 ? .26 : .1}/>
+      {Array.from({length:i===0?5:7},(_,j)=><path d={'M'+(6+16*j)+' 16l12-16'} opacity=".7"/>)}
+    </g>
+  </g>)}
+</g>
+<path d="M143 90 95 59H36M434 168 460 219H521" stroke-width="1"/>
+<circle cx="143" cy="90" r="3" fill="currentColor"/>
+<circle cx="434" cy="168" r="3" fill="currentColor" class="ink"/>
+<text x="36" y="47">UNIT</text>
+<text x="521" y="242" text-anchor="end" class="ink">REVISIONS</text>
