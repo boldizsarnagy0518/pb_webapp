@@ -11,7 +11,7 @@ export const site = {
   theme: 'dark',
   // Only the explicit production configuration sets Astro's site origin.
   origin: import.meta.env.SITE?.replace(/\/$/, ''),
-  exchange: 'I plan to spend spring 2027 on exchange at University College Dublin.',
+  exchange: "I'm spending spring 2027 on exchange at University College Dublin.",
 };
 
 export const expertise = [
@@ -60,25 +60,6 @@ export const projects = [
         ['As of', 'Reconstruct the notice', 'Use only revisions published by the cutoff.'],
         ['Later', 'Show what changed', 'The hindsight view shows any revisions that arrived afterwards.'],
         ['Test', 'Remove the later records', 'Run the same query again. The answer at the cutoff must stay exactly the same.'],
-      ],
-    },
-  },
-  {
-    slug: 'residiff', name: 'residiff', status: 'Learning project',
-    repo: site.github + '/residiff',
-    summary: 'A Rust tool that compares versions of a table, looks for patterns in the changes and shows the unexplained rows first.',
-    lead: 'When timestamps shift across a whole column, I want to see which entries stayed put. Those exceptions can tell me where my explanation falls short.',
-    sections: [
-      ['Matching the rows', 'residiff is a Rust tool that matches two versions of a CSV or Parquet table by key. It checks for systematic changes such as shifted times, rounded numbers and renamed codes.'],
-      ['Exceptions first', 'I chose to put the rows that no rule explains at the top of the report. For each pattern, residiff also shows examples that fit and evidence against it.'],
-      ['Where it falls short', 'The rules work well on generated tests. On real airport and railway data they explain far fewer changes. In the station data, residiff even missed a time zone rename.'],
-    ],
-    example: {
-      label: 'Generated orders', title: 'A possible clock change',
-      steps: [
-        ['Match', 'Compare order times', 'The creation times move forward by an hour during European summer time.'],
-        ['Check', 'Look for exceptions', 'Some timestamps stay the same even though the rule predicts a shift.'],
-        ['Limit', 'Consider another explanation', 'For shipping times, the sample covers only summer. A year-round shift would fit just as well.'],
       ],
     },
   },
@@ -137,6 +118,25 @@ export const projects = [
         ['10:02', 'Out of order', 'An earlier reading of 20 °C arrives while the window is open.'],
         ['Close', 'Average of 21 °C', 'Newer readings move the stream past the cutoff.'],
         ['10:03', 'Too late', 'A third reading arrives after the window closes. The average stays at 21 °C.'],
+      ],
+    },
+  },
+  {
+    slug: 'residiff', name: 'residiff', status: 'Experiment',
+    repo: site.github + '/residiff',
+    summary: 'A Rust experiment: can a program tell why two versions of a table differ? On generated data mostly yes, on real data mostly no.',
+    lead: 'When timestamps shift across a whole column, I want to see which entries stayed put. Those exceptions can tell me where my explanation falls short.',
+    sections: [
+      ['Matching the rows', 'The experiment starts with two versions of a CSV or Parquet table. The Rust program matches rows by key and checks for systematic changes such as shifted times, rounded numbers and renamed codes.'],
+      ['Exceptions first', 'I chose to put the rows that no rule explains at the top of the report. For each pattern, residiff also shows examples that fit and evidence against it.'],
+      ['Where it falls short', 'The rules work well on generated tests, but not on real data. In two new public tables, residiff explained 56 of 14,436 changed rows. My test data had confirmed my own assumptions. In a final test on 12 real pipeline code changes, the residiff report helped a reader find the cause in 11 cases. Simply reading 50 changed rows helped in all 12, so I stopped development.'],
+    ],
+    example: {
+      label: 'Generated orders', title: 'A possible clock change',
+      steps: [
+        ['Match', 'Compare order times', 'The creation times move forward by an hour during European summer time.'],
+        ['Check', 'Look for exceptions', 'Some timestamps stay the same even though the rule predicts a shift.'],
+        ['Limit', 'Consider another explanation', 'For shipping times, the sample covers only summer. A year-round shift would fit just as well.'],
       ],
     },
   },

@@ -2,10 +2,10 @@
 export const projects = [
   ['third-attempts', 'Third Attempts', 'powerlifting-data-platform'],
   ['outage-ledger', 'outage-ledger', 'outage-ledger'],
-  ['residiff', 'residiff', 'residiff'],
   ['coaching', 'SetPrism', 'coaching'],
   ['contentops', 'ContentOps', 'LinkedIn-Content-Creator'],
   ['weir', 'Weir', 'weir-stream-engine'],
+  ['residiff', 'residiff', 'residiff'],
 ];
 
 export const liveResults = 'https://boldizsarnagy0518.github.io/powerlifting-data-platform/';

@@ -162,7 +162,9 @@ await page.keyboard.press('Enter');
 assert.equal(new URL(page.url()).hash,'#work');
 assert.deepEqual(await page.locator('.project h3').allTextContents(),projects.map(([,name])=>name));
 assert.deepEqual(await page.locator('.projects > article h3').allTextContents(),projects.slice(0,3).map(([,name])=>name));
-assert.deepEqual(await page.locator('.project .tag').allTextContents(),['Data pipeline','Learning project','Learning project','Prototype','Prototype','Learning project']);
+assert.deepEqual(await page.locator('.project .tag').allTextContents(),['Data pipeline','Learning project','Prototype','Prototype','Learning project','Experiment']);
+const residiffSummary='A Rust experiment: can a program tell why two versions of a table differ? On generated data mostly yes, on real data mostly no.';
+assert.equal(await page.locator('.project[href="/residiff/"] p').innerText(),residiffSummary);
 for(const [i,[slug,name,repo]] of projects.entries()){
   await page.locator('.project').nth(i).click();
   await page.waitForURL('**/'+slug+'/');
@@ -174,8 +176,13 @@ for(const [i,[slug,name,repo]] of projects.entries()){
   }
   if(slug==='outage-ledger') assert.match(copy,/DuckDB.*Spark.*Delta.*Dagster/);
   if(slug==='residiff'){
-    assert.match(copy,/generated tests.*real airport and railway data.*far fewer/);
-    assert.doesNotMatch(copy,/\d|%/);
+    assert.equal(await page.locator('.opening .eyebrow').textContent(),'Experiment');
+    assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),residiffSummary);
+    const limits=page.locator('.prose section').filter({has:page.getByRole('heading',{name:'Where it falls short',exact:true})});
+    assert.equal(await limits.locator('p').innerText(),
+      'The rules work well on generated tests, but not on real data. In two new public tables, residiff explained 56 of 14,436 changed rows. My test data had confirmed my own assumptions. In a final test on 12 real pipeline code changes, the residiff report helped a reader find the cause in 11 cases. Simply reading 50 changed rows helped in all 12, so I stopped development.');
+    assert.deepEqual(copy.match(/\d+(?:,\d+)*/g),['56','14,436','12','11','50','12']);
+    assert.doesNotMatch(copy,/%/);
   }
   if(slug==='contentops') assert.equal(await page.locator('.opening .eyebrow').textContent(),'Prototype');
   const repoURL='https://github.com/boldizsarnagy0518/'+repo;
