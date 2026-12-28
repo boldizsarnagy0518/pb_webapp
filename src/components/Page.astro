@@ -67,7 +67,7 @@ const person = {
     <button class="theme" hidden aria-label="Switch to light theme"><Icon name="sun" size={20}/><Icon name="moon" size={20}/></button>
   </header>
   <main id="main" class="wrap" tabindex="-1"><slot /></main>
-  <footer class="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#top">Back to top <Icon name="down" size={16}/></a></footer>
+  <footer class="wrap"><span>© {site.name}</span><a href="#top">Back to top <Icon name="down" size={16}/></a></footer>
   <script>
     const root = document.documentElement;
     const toggle = document.querySelector<HTMLButtonElement>('.theme')!;
